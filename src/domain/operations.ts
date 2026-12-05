@@ -1,3 +1,4 @@
+import { calculateMissionTelemetry } from "./telemetry";
 import type {
   AuditAction,
   AuditEvent,
@@ -7,8 +8,11 @@ import type {
   LaunchGate,
   MethodologyProfile,
   Mission,
+  MissionStatus,
   PayloadFilterCriteria,
   PayloadItem,
+  UpdateFlightStageInput,
+  UpdateMissionBudgetInput,
   UpdatePayloadInput,
 } from "./types";
 
@@ -275,6 +279,12 @@ export function createMission(
       sprintCadenceDays: input.sprintCadenceDays,
       allowGateOverrideWithReason: true,
     },
+    budgetEnvelope: {
+      plannedCents: 10000000,
+      spentCents: 0,
+      currency: "USD",
+      plannedEffortPoints: 40,
+    },
     stages: [
       {
         id: `${slug}-stage-preflight`,
@@ -356,5 +366,73 @@ export function createMission(
         status: "hold",
       },
     ],
+  };
+}
+
+export type MissionTransitionResult =
+  | { ok: true; mission: Mission }
+  | { ok: false; error: "gates_not_nominal" };
+
+/**
+ * Transitions a Mission's lifecycle state while enforcing that orbital liftoff
+ * ("in_orbit" or "mission_complete") cannot occur unless mandatory LaunchGates are Go (REQ-F-008, REQ-F-016).
+ */
+export function transitionMissionStatus(
+  mission: Mission,
+  nextStatus: MissionStatus
+): MissionTransitionResult {
+  if (nextStatus === "in_orbit" || nextStatus === "mission_complete") {
+    const telemetry = calculateMissionTelemetry(mission);
+    if (telemetry.gateStatus !== "go") {
+      return { ok: false, error: "gates_not_nominal" };
+    }
+  }
+
+  return {
+    ok: true,
+    mission: {
+      ...mission,
+      status: nextStatus,
+    },
+  };
+}
+
+/**
+ * Immutably updates a Mission's financial budget and planned effort envelope (REQ-F-020).
+ */
+export function updateMissionBudget(
+  mission: Mission,
+  input: UpdateMissionBudgetInput
+): Mission {
+  return {
+    ...mission,
+    budgetEnvelope: {
+      plannedCents: Math.max(0, Math.round(input.plannedCents)),
+      spentCents: Math.max(0, Math.round(input.spentCents)),
+      currency: input.currency,
+      plannedEffortPoints: Math.max(0, Math.round(input.plannedEffortPoints)),
+    },
+  };
+}
+
+/**
+ * Immutably configures a FlightStage's WIP limit and governance mode (REQ-F-008, REQ-F-009).
+ */
+export function updateFlightStageConfig(
+  mission: Mission,
+  stageId: string,
+  input: UpdateFlightStageInput
+): Mission {
+  return {
+    ...mission,
+    stages: mission.stages.map((stage) =>
+      stage.id === stageId
+        ? {
+            ...stage,
+            wipLimit: input.wipLimit,
+            stageMode: input.stageMode,
+          }
+        : stage
+    ),
   };
 }

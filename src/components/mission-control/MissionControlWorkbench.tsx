@@ -18,6 +18,7 @@ import {
   RotateCcw,
   Search,
   ShieldCheck,
+  SlidersHorizontal,
   Trash2,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -44,11 +45,17 @@ import {
   toggleGateWebhookAction,
   toggleLaunchGateAction,
   togglePayloadBlockedAction,
+  transitionMissionStatusAction,
   updateCrewMemberAction,
+  updateFlightStageAction,
   updateMethodologyProfileAction,
+  updateMissionBudgetAction,
   updatePayloadAction,
 } from "@/app/[lang]/mission-control/actions";
-import { OverrideLaunchGateInputSchema } from "@/application/validation/mission-schemas";
+import {
+  OverrideLaunchGateInputSchema,
+  UpdateFlightStageInputSchema,
+} from "@/application/validation/mission-schemas";
 import { calculateCrewCapacity, DEFAULT_SPACEPORT_CREW } from "@/domain/crew";
 import { diagnoseMissionRisks } from "@/domain/diagnostics";
 import {
@@ -67,7 +74,10 @@ import {
   deletePayloadItem,
   filterPayloads,
   togglePayloadBlocked,
+  transitionMissionStatus,
+  updateFlightStageConfig,
   updateMethodologyProfile,
+  updateMissionBudget,
   updatePayloadItem,
 } from "@/domain/operations";
 import type {
@@ -86,11 +96,14 @@ import type {
   MethodologyLens,
   Mission,
   MissionArtifact,
+  MissionStatus,
   PayloadFilterCriteria,
   PayloadItem,
   PayloadPriority,
   PayloadType,
+  StageMode,
   UpdateCrewMemberInput,
+  UpdateMissionBudgetInput,
   UpdatePayloadInput,
 } from "@/domain/types";
 import type { Locale } from "@/i18n/config";
@@ -106,6 +119,7 @@ import { CrewCapacityDeck } from "./CrewCapacityDeck";
 import { EditPayloadForm } from "./EditPayloadForm";
 import { GateWebhooksPanel } from "./GateWebhooksPanel";
 import { MissionArtifactsPanel } from "./MissionArtifactsPanel";
+import { MissionBudgetAndLifecyclePanel } from "./MissionBudgetAndLifecyclePanel";
 import { MissionDiagnosticsPanel } from "./MissionDiagnosticsPanel";
 import { MissionMilestonesStrip } from "./MissionMilestonesStrip";
 
@@ -258,6 +272,12 @@ export function MissionControlWorkbench({
   const [overridingGateId, setOverridingGateId] = useState<string | null>(null);
   const [overrideReasonInput, setOverrideReasonInput] = useState("");
   const [overrideError, setOverrideError] = useState<string | null>(null);
+  const [configuringStageId, setConfiguringStageId] = useState<string | null>(
+    null
+  );
+  const [stageWipInput, setStageWipInput] = useState<string>("");
+  const [stageModeInput, setStageModeInput] = useState<StageMode>("iterative");
+  const [stageConfigError, setStageConfigError] = useState<string | null>(null);
 
   const handleRealtimeSync = useCallback(() => {
     router.refresh();
@@ -821,6 +841,122 @@ export function MissionControlWorkbench({
     store.removeArtifact(artifact.id, mission.missionCode, artifact.title);
   }
 
+  async function handleTransitionStatus(nextStatus: MissionStatus) {
+    if (isLiveSupabase) {
+      const res = await transitionMissionStatusAction({
+        lang,
+        spaceportId: activeSpaceportId,
+        missionId: mission.id,
+        missionCode: mission.missionCode,
+        nextStatus,
+      });
+      if (!res.ok) return res;
+      startTransition(() => router.refresh());
+      return { ok: true };
+    }
+
+    const res = transitionMissionStatus(mission, nextStatus);
+    if (!res.ok) return { ok: false, error: res.error };
+
+    store.updateMission(mission.id, () => res.mission, {
+      action: "mission_status_changed",
+      entityCode: mission.missionCode,
+      detail: nextStatus.toUpperCase(),
+    });
+    return { ok: true };
+  }
+
+  async function handleUpdateBudget(input: UpdateMissionBudgetInput) {
+    if (isLiveSupabase) {
+      const res = await updateMissionBudgetAction({
+        lang,
+        spaceportId: activeSpaceportId,
+        missionId: mission.id,
+        missionCode: mission.missionCode,
+        input,
+      });
+      if (!res.ok) return res;
+      startTransition(() => router.refresh());
+      return { ok: true };
+    }
+
+    store.updateMission(
+      mission.id,
+      (prev) => updateMissionBudget(prev, input),
+      {
+        action: "mission_budget_updated",
+        entityCode: mission.missionCode,
+        detail: `${input.currency} ${(input.spentCents / 100).toFixed(0)}/${(input.plannedCents / 100).toFixed(0)} · ${input.plannedEffortPoints} pts`,
+      }
+    );
+    return { ok: true };
+  }
+
+  function handleOpenStageConfig(stage: FlightStage) {
+    if (configuringStageId === stage.id) {
+      setConfiguringStageId(null);
+      setStageConfigError(null);
+      return;
+    }
+    setConfiguringStageId(stage.id);
+    setStageWipInput(stage.wipLimit === null ? "" : String(stage.wipLimit));
+    setStageModeInput(stage.stageMode);
+    setStageConfigError(null);
+  }
+
+  async function handleSaveStageConfig(
+    event: React.FormEvent,
+    stage: FlightStage
+  ) {
+    event.preventDefault();
+    const trimmed = stageWipInput.trim();
+    const candidateWip =
+      trimmed.length === 0
+        ? null
+        : Number.isFinite(Number(trimmed))
+          ? Number(trimmed)
+          : -1;
+
+    const parsed = UpdateFlightStageInputSchema.safeParse({
+      wipLimit: candidateWip,
+      stageMode: stageModeInput,
+    });
+    if (!parsed.success) {
+      setStageConfigError(mc.stageConfig.errors.wipLimitRange);
+      return;
+    }
+
+    if (isLiveSupabase) {
+      const res = await updateFlightStageAction({
+        lang,
+        spaceportId: activeSpaceportId,
+        stageId: stage.id,
+        stageKey: stage.stageKey,
+        input: parsed.data,
+      });
+      if (!res.ok) {
+        setStageConfigError(mc.stageConfig.errors.wipLimitRange);
+        return;
+      }
+      setStageConfigError(null);
+      setConfiguringStageId(null);
+      startTransition(() => router.refresh());
+      return;
+    }
+
+    store.updateMission(
+      mission.id,
+      (prev) => updateFlightStageConfig(prev, stage.id, parsed.data),
+      {
+        action: "stage_updated",
+        entityCode: stage.stageKey.toUpperCase(),
+        detail: `WIP=${parsed.data.wipLimit ?? "unlimited"} · ${parsed.data.stageMode}`,
+      }
+    );
+    setStageConfigError(null);
+    setConfiguringStageId(null);
+  }
+
   const orderedStageIds = projection.stages.map((entry) => entry.stage.id);
 
   const visibleCount = useMemo(
@@ -995,6 +1131,17 @@ export function MissionControlWorkbench({
           </p>
         </div>
       </section>
+
+      {/* Mission Lifecycle State Machine & Financial Envelope */}
+      <MissionBudgetAndLifecyclePanel
+        key={`${mission.id}-${mission.budgetEnvelope?.plannedCents ?? 0}-${mission.budgetEnvelope?.spentCents ?? 0}-${mission.budgetEnvelope?.currency ?? "USD"}-${mission.budgetEnvelope?.plannedEffortPoints ?? 0}`}
+        mission={mission}
+        lang={lang}
+        dict={dict}
+        isPending={isPending}
+        onTransitionStatus={handleTransitionStatus}
+        onUpdateBudget={handleUpdateBudget}
+      />
 
       {/* Methodology Lens & Live Governance Policies */}
       <section
@@ -1327,7 +1474,10 @@ export function MissionControlWorkbench({
                     <span className="tabular-telemetry font-mono text-xs text-text-secondary">
                       0{entry.stage.position}
                     </span>
-                    <h3 className="text-sm font-semibold text-text-primary">
+                    <h3
+                      id={`stage-heading-${entry.stage.id}`}
+                      className="text-sm font-semibold text-text-primary"
+                    >
                       {stageTitle}
                     </h3>
                   </div>
@@ -1343,11 +1493,115 @@ export function MissionControlWorkbench({
                     </span>
                   </div>
                 </div>
-                <TelemetryBadge
-                  status={entry.wipStatus.telemetryState}
-                  label={`${entry.totalPoints} ${mc.payloadActions.pointsShort}`}
-                />
+                <div className="flex flex-col items-end gap-1.5">
+                  <TelemetryBadge
+                    status={entry.wipStatus.telemetryState}
+                    label={`${entry.totalPoints} ${mc.payloadActions.pointsShort}`}
+                  />
+                  <button
+                    type="button"
+                    disabled={isPending}
+                    aria-describedby={`stage-heading-${entry.stage.id}`}
+                    aria-expanded={configuringStageId === entry.stage.id}
+                    onClick={() => handleOpenStageConfig(entry.stage)}
+                    className="inline-flex min-h-7 items-center gap-1 rounded-md border border-border-subtle bg-surface-canvas px-2 py-0.5 font-mono text-[11px] text-text-secondary transition-colors hover:border-accent-orbital hover:text-text-primary"
+                  >
+                    <SlidersHorizontal
+                      className="h-3 w-3"
+                      aria-hidden="true"
+                    />
+                    <span>{mc.stageConfig.button}</span>
+                  </button>
+                </div>
               </div>
+
+              {configuringStageId === entry.stage.id && (
+                <form
+                  onSubmit={(e) => void handleSaveStageConfig(e, entry.stage)}
+                  noValidate
+                  className="flex flex-col gap-2.5 rounded-xl border border-accent-orbital/40 bg-surface-canvas p-3"
+                >
+                  <p className="text-xs font-semibold text-text-primary">
+                    {mc.stageConfig.heading}
+                  </p>
+                  {stageConfigError && (
+                    <p
+                      role="alert"
+                      className="rounded border border-telemetry-scrub/50 bg-telemetry-scrub/10 px-2.5 py-1.5 text-[11px] text-telemetry-scrub"
+                    >
+                      {stageConfigError}
+                    </p>
+                  )}
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="flex flex-col gap-1">
+                      <label
+                        htmlFor={`stage-wip-${entry.stage.id}`}
+                        className="text-[11px] font-medium text-text-secondary"
+                      >
+                        {mc.stageConfig.wipLabel}
+                      </label>
+                      <input
+                        id={`stage-wip-${entry.stage.id}`}
+                        type="number"
+                        min={1}
+                        max={20}
+                        value={stageWipInput}
+                        placeholder={mc.stageMeta.unlimited}
+                        onChange={(e) => setStageWipInput(e.target.value)}
+                        className="min-h-8 rounded border border-border-subtle bg-surface-panel px-2 font-mono text-xs text-text-primary"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label
+                        htmlFor={`stage-mode-${entry.stage.id}`}
+                        className="text-[11px] font-medium text-text-secondary"
+                      >
+                        {mc.stageConfig.modeLabel}
+                      </label>
+                      <select
+                        id={`stage-mode-${entry.stage.id}`}
+                        value={stageModeInput}
+                        onChange={(e) =>
+                          setStageModeInput(e.target.value as StageMode)
+                        }
+                        className="min-h-8 rounded border border-border-subtle bg-surface-panel px-2 font-mono text-xs text-text-primary"
+                      >
+                        <option value="iterative">
+                          {mc.stageMeta.modeIterative}
+                        </option>
+                        <option value="phase_gate">
+                          {mc.stageMeta.modePhaseGate}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-text-secondary">
+                    {mc.stageConfig.wipHint}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <CommandButton
+                      type="submit"
+                      variant="primary"
+                      disabled={isPending}
+                      className="min-h-7 px-2.5 text-xs"
+                    >
+                      {mc.stageConfig.save}
+                    </CommandButton>
+                    <CommandButton
+                      type="button"
+                      variant="ghost"
+                      disabled={isPending}
+                      onClick={() => {
+                        setConfiguringStageId(null);
+                        setStageConfigError(null);
+                      }}
+                      className="min-h-7 px-2.5 text-xs"
+                    >
+                      {mc.stageConfig.cancel}
+                    </CommandButton>
+                  </div>
+                </form>
+              )}
 
               {entry.isDependencyBlocked && (
                 <div className="rounded-lg border border-telemetry-caution/40 bg-telemetry-caution/10 px-3 py-1.5 font-mono text-xs text-telemetry-caution">

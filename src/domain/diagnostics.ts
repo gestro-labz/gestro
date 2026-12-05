@@ -1,5 +1,8 @@
 import { calculateCrewCapacity, DEFAULT_SPACEPORT_CREW } from "./crew";
-import { evaluateStageWip } from "./telemetry";
+import {
+  calculateMissionBudgetTelemetry,
+  evaluateStageWip,
+} from "./telemetry";
 import type { CrewMember, Mission, MissionDiagnostic } from "./types";
 
 /**
@@ -76,7 +79,22 @@ export function diagnoseMissionRisks(
     });
   }
 
-  // 5. Nominal signal when zero risks detected
+  // 5. Budget envelope burn alert (> 85%)
+  const budgetTelemetry = calculateMissionBudgetTelemetry(mission);
+  if (budgetTelemetry.budgetUtilizationPercent > 85) {
+    diagnostics.push({
+      id: `diag-budget-${mission.id}`,
+      code: "budget_overrun",
+      severity: budgetTelemetry.isOverBudget ? "critical" : "warning",
+      count: budgetTelemetry.budgetUtilizationPercent,
+      subjectCodes: [
+        mission.missionCode,
+        `${budgetTelemetry.budgetUtilizationPercent}%`,
+      ],
+    });
+  }
+
+  // 6. Nominal signal when zero risks detected
   if (diagnostics.length === 0) {
     diagnostics.push({
       id: `diag-nominal-${mission.id}`,

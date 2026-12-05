@@ -10,10 +10,14 @@ import {
   CreateMissionInputSchema,
   CreatePayloadInputSchema,
   MethodologyProfilePatchSchema,
+  MissionStatusSchema,
   OverrideLaunchGateInputSchema,
   UpdateCrewMemberInputSchema,
+  UpdateFlightStageInputSchema,
+  UpdateMissionBudgetInputSchema,
   UpdatePayloadInputSchema,
 } from "@/application/validation/mission-schemas";
+import { evaluateLaunchGates } from "@/domain/telemetry";
 import type { GateCategory, GateStatus, MethodologyLens } from "@/domain/types";
 import { hasLocale } from "@/i18n/config";
 import type { Json } from "@/infrastructure/supabase/database.types";
@@ -30,6 +34,7 @@ function revalidateMissionRoutes(lang: string) {
   const locale = hasLocale(lang) ? lang : "en-US";
   revalidatePath(`/${locale}/missions`);
   revalidatePath(`/${locale}/mission-control`);
+  revalidatePath(`/${locale}/traceability`);
 }
 
 async function requireAuthenticatedClient() {
@@ -1009,6 +1014,159 @@ export async function deleteMissionArtifactAction(params: {
     metadata: {
       entityCode: params.missionCode,
       detail: params.title,
+    },
+  });
+
+  revalidateMissionRoutes(params.lang);
+  return { ok: true };
+}
+
+export async function transitionMissionStatusAction(params: {
+  lang: string;
+  spaceportId: string;
+  missionId: string;
+  missionCode: string;
+  nextStatus: unknown;
+}): Promise<{ ok: boolean; error?: string }> {
+  const ctx = await requireAuthenticatedClient();
+  if (!ctx) return { ok: false, error: "unauthorized" };
+
+  const parsed = MissionStatusSchema.safeParse(params.nextStatus);
+  if (!parsed.success) {
+    return { ok: false, error: "invalid_status" };
+  }
+
+  if (parsed.data === "in_orbit" || parsed.data === "mission_complete") {
+    const { data: gates } = await ctx.supabase
+      .from("launch_gates")
+      .select("id, stage_id, category, title, is_mandatory, gate_status, override_reason, overridden_at")
+      .eq("mission_id", params.missionId);
+
+    const mappedGates = (gates ?? []).map((g) => ({
+      id: g.id,
+      stageId: g.stage_id,
+      category: g.category as GateCategory,
+      titleKey: g.title,
+      isMandatory: g.is_mandatory,
+      status: g.gate_status as GateStatus,
+      overrideReason: g.override_reason,
+      overriddenAtIso: g.overridden_at,
+    }));
+
+    if (evaluateLaunchGates(mappedGates) !== "go") {
+      return { ok: false, error: "gates_not_nominal" };
+    }
+  }
+
+  const { error } = await ctx.supabase
+    .from("missions")
+    .update({ status: parsed.data })
+    .eq("id", params.missionId)
+    .eq("spaceport_id", params.spaceportId);
+
+  if (error) {
+    return { ok: false, error: error.message };
+  }
+
+  await ctx.supabase.from("audit_events").insert({
+    spaceport_id: params.spaceportId,
+    actor_id: ctx.user.id,
+    entity_type: "mission",
+    entity_id: params.missionId,
+    action: "mission_status_changed",
+    metadata: {
+      entityCode: params.missionCode,
+      detail: parsed.data.toUpperCase(),
+    },
+  });
+
+  revalidateMissionRoutes(params.lang);
+  return { ok: true };
+}
+
+export async function updateMissionBudgetAction(params: {
+  lang: string;
+  spaceportId: string;
+  missionId: string;
+  missionCode: string;
+  input: unknown;
+}): Promise<{ ok: boolean; error?: string }> {
+  const ctx = await requireAuthenticatedClient();
+  if (!ctx) return { ok: false, error: "unauthorized" };
+
+  const parsed = UpdateMissionBudgetInputSchema.safeParse(params.input);
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "invalid" };
+  }
+
+  const { error } = await ctx.supabase
+    .from("missions")
+    .update({
+      budget_planned_cents: parsed.data.plannedCents,
+      budget_spent_cents: parsed.data.spentCents,
+      budget_currency: parsed.data.currency,
+      planned_effort_points: parsed.data.plannedEffortPoints,
+    })
+    .eq("id", params.missionId)
+    .eq("spaceport_id", params.spaceportId);
+
+  if (error) {
+    return { ok: false, error: error.message };
+  }
+
+  await ctx.supabase.from("audit_events").insert({
+    spaceport_id: params.spaceportId,
+    actor_id: ctx.user.id,
+    entity_type: "mission",
+    entity_id: params.missionId,
+    action: "mission_budget_updated",
+    metadata: {
+      entityCode: params.missionCode,
+      detail: `${parsed.data.currency} ${(parsed.data.spentCents / 100).toFixed(0)}/${(parsed.data.plannedCents / 100).toFixed(0)} · ${parsed.data.plannedEffortPoints} pts`,
+    },
+  });
+
+  revalidateMissionRoutes(params.lang);
+  return { ok: true };
+}
+
+export async function updateFlightStageAction(params: {
+  lang: string;
+  spaceportId: string;
+  stageId: string;
+  stageKey: string;
+  input: unknown;
+}): Promise<{ ok: boolean; error?: string }> {
+  const ctx = await requireAuthenticatedClient();
+  if (!ctx) return { ok: false, error: "unauthorized" };
+
+  const parsed = UpdateFlightStageInputSchema.safeParse(params.input);
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "invalid" };
+  }
+
+  const { error } = await ctx.supabase
+    .from("flight_stages")
+    .update({
+      wip_limit: parsed.data.wipLimit,
+      stage_mode: parsed.data.stageMode,
+    })
+    .eq("id", params.stageId)
+    .eq("spaceport_id", params.spaceportId);
+
+  if (error) {
+    return { ok: false, error: error.message };
+  }
+
+  await ctx.supabase.from("audit_events").insert({
+    spaceport_id: params.spaceportId,
+    actor_id: ctx.user.id,
+    entity_type: "flight_stage",
+    entity_id: params.stageId,
+    action: "stage_updated",
+    metadata: {
+      entityCode: params.stageKey,
+      detail: `WIP: ${parsed.data.wipLimit ?? "∞"} · ${parsed.data.stageMode}`,
     },
   });
 

@@ -102,6 +102,12 @@ export default async function LocaleRootLayout({
                   {dict.nav.missionControl}
                 </Link>
                 <Link
+                  href={`/${lang}/traceability`}
+                  className="rounded-lg px-3 py-1.5 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
+                >
+                  {dict.nav.traceability}
+                </Link>
+                <Link
                   href={`/${lang}/auth`}
                   className="rounded-lg px-3 py-1.5 text-sm font-medium text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary"
                 >

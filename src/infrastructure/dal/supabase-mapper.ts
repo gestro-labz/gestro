@@ -2,6 +2,7 @@ import type {
   ArtifactType,
   AuditAction,
   AuditEvent,
+  BudgetCurrency,
   CrewMember,
   FlightStage,
   GateCategory,
@@ -166,6 +167,12 @@ export function mapMissionRows(params: {
         row.methodology_profile,
         activeLens
       ),
+      budgetEnvelope: {
+        plannedCents: row.budget_planned_cents,
+        spentCents: row.budget_spent_cents,
+        currency: (row.budget_currency as BudgetCurrency) || "USD",
+        plannedEffortPoints: row.planned_effort_points,
+      },
       stages: missionStages,
       payloads: missionPayloads,
       launchGates: missionGates,

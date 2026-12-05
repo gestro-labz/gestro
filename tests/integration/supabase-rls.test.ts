@@ -267,5 +267,66 @@ describe("Supabase PostgreSQL Multi-Tenant RLS (TST-SEC-001)", () => {
       .select("id");
     expect(artifactCleanup.error).toBeNull();
     expect(artifactCleanup.data).toHaveLength(1);
+
+    // 9. Mission budget envelope & FlightStage WIP config RLS enforcement
+    const budgetUpdateA = await clientA
+      .from("missions")
+      .update({
+        budget_planned_cents: 13_000_000,
+        budget_spent_cents: 8_100_000,
+        budget_currency: "USD",
+        planned_effort_points: 50,
+      })
+      .eq("id", MISSION_A_ID)
+      .select("budget_planned_cents, planned_effort_points")
+      .single();
+    expect(budgetUpdateA.error).toBeNull();
+    expect(budgetUpdateA.data?.budget_planned_cents).toBe(13_000_000);
+
+    const crossBudgetTamper = await clientB
+      .from("missions")
+      .update({ budget_spent_cents: 999_999_999 })
+      .eq("id", MISSION_A_ID)
+      .select("id");
+    expect(crossBudgetTamper.data ?? []).toEqual([]);
+
+    await clientA
+      .from("missions")
+      .update({
+        budget_planned_cents: 12_000_000,
+        budget_spent_cents: 7_850_000,
+        budget_currency: "USD",
+        planned_effort_points: 45,
+      })
+      .eq("id", MISSION_A_ID);
+
+    const stageA = await clientA
+      .from("flight_stages")
+      .select("id, wip_limit")
+      .eq("mission_id", MISSION_A_ID)
+      .eq("stage_key", "ignition")
+      .single();
+    expect(stageA.error).toBeNull();
+
+    const stageUpdateA = await clientA
+      .from("flight_stages")
+      .update({ wip_limit: 4 })
+      .eq("id", stageA.data!.id)
+      .select("wip_limit")
+      .single();
+    expect(stageUpdateA.error).toBeNull();
+    expect(stageUpdateA.data?.wip_limit).toBe(4);
+
+    const crossStageTamper = await clientB
+      .from("flight_stages")
+      .update({ wip_limit: 19 })
+      .eq("id", stageA.data!.id)
+      .select("id");
+    expect(crossStageTamper.data ?? []).toEqual([]);
+
+    await clientA
+      .from("flight_stages")
+      .update({ wip_limit: stageA.data!.wip_limit })
+      .eq("id", stageA.data!.id);
   });
 });

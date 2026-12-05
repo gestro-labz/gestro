@@ -24,7 +24,7 @@ Run this gate before declaring any implementation task or milestone complete.
    - Run multi-tenant PostgreSQL RLS integration tests (`pnpm test:rls`) against local Supabase and confirm `.env.local` still points to `http://127.0.0.1:54321` (even after `vercel link`) and is not tracked by Git.
    - For Supabase schema changes: verify RLS policies on all tenant tables and run Supabase MCP `get_advisors` (`security` and `performance`).
    - For Vercel production deploys: confirm `Framework Preset: Next.js` via `vercel project inspect` before `vercel deploy --prod`.
-   - For UI changes: verify WCAG 2.2 AA contrast, keyboard focus order, semantic landmarks, and zero console/hydration errors via Chrome DevTools or browser inspection.
+   - For UI changes: verify WCAG 2.2 AA contrast, keyboard focus order, semantic landmarks, and zero console/hydration errors via Chrome DevTools or browser inspection. When placing secondary action buttons inside clickable cards, use concise button text + `aria-describedby` pointing to the item title `id` instead of repeating the full title inside `aria-label` (avoiding accessible-name collisions in tests).
 
 4. **Documentation & Traceability Sync**
    - Confirm affected specs under `docs/`, ADRs, and `docs/README.md` reflect the final implemented state.

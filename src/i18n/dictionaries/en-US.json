@@ -107,13 +107,16 @@
         "gate_toggled": "Launch Gate Cycled",
         "gate_webhook_dispatched": "Webhook Notified",
         "lens_switched": "Lens Switched",
+        "mission_budget_updated": "Budget Envelope Updated",
         "mission_created": "Mission Commissioned",
+        "mission_status_changed": "Mission Lifecycle Changed",
         "payload_block_toggled": "Blocker Updated",
         "payload_created": "Payload Created",
         "payload_deleted": "Payload Removed",
         "payload_moved": "Stage Transition",
         "payload_updated": "Payload Updated",
         "policy_updated": "Policy Updated",
+        "stage_updated": "Stage Config Updated",
         "webhook_created": "Webhook Added",
         "webhook_deleted": "Webhook Removed",
         "webhook_toggled": "Webhook Updated"
@@ -202,6 +205,10 @@
           "recommendation": "Resolve active impediments or clear blockers before advancing to Ascent.",
           "title": "Blocked Payloads Detected"
         },
+        "budget_overrun": {
+          "recommendation": "Review spent budget against planned financial cap and re-baseline scope before Ascent.",
+          "title": "Mission Budget Burn Warning / Overrun"
+        },
         "crew_overallocated": {
           "recommendation": "Rebalance active payloads across available Launch Crew to stay within 100% capacity.",
           "title": "Crew Capacity Over-Allocated (>100%)"
@@ -288,6 +295,35 @@
       }
     },
     "lensHeading": "Methodology Presentation Lens",
+    "lifecyclePanel": {
+      "allocatedEffortLabel": "Allocated Effort",
+      "budgetHeading": "Edit Mission Financial & Effort Envelope",
+      "cancel": "Cancel",
+      "currencyLabel": "Currency",
+      "editBudgetButton": "Edit Budget Envelope",
+      "errors": {
+        "budgetRange": "Budget values must be non-negative amounts within range.",
+        "effortRange": "Planned effort must be between 0 and 1,000 points.",
+        "gates_not_nominal": "Cannot enter In Orbit or Mission Complete while mandatory Launch Gates remain Hold or Scrub.",
+        "invalid_status": "Invalid mission lifecycle status transition.",
+        "unauthorized": "Sign in as a Spaceport member to save lifecycle or budget updates.",
+        "wipLimitRange": "WIP limit must be blank (unlimited) or between 1 and 20."
+      },
+      "heading": "Mission Lifecycle & Financial Envelope",
+      "plannedBudgetLabel": "Planned Budget",
+      "plannedEffortLabel": "Planned Effort",
+      "saveBudgetButton": "Save Envelope",
+      "spentBudgetLabel": "Spent Budget",
+      "statuses": {
+        "countdown": "Countdown",
+        "in_orbit": "In Orbit",
+        "mission_complete": "Mission Complete",
+        "pre_launch": "Pre-Launch",
+        "scrubbed": "Scrubbed"
+      },
+      "subheading": "Govern mission phase transitions with Launch Gate enforcement alongside planned vs. actual budget and effort.",
+      "varianceLabel": "Effort Variance"
+    },
     "liveBanner": "Live Supabase Engine: Authenticated session synced with PostgreSQL Row-Level Security.",
     "loadingTelemetry": "Synchronizing Spaceport telemetry...",
     "milestonesPanel": {
@@ -358,6 +394,18 @@
       "completed": "In Orbit",
       "daysUnit": "days",
       "pointsUnit": "pts"
+    },
+    "stageConfig": {
+      "button": "Configure",
+      "cancel": "Cancel",
+      "errors": {
+        "wipLimitRange": "WIP limit must be blank (unlimited) or an integer between 1 and 20."
+      },
+      "heading": "Configure Stage Policy",
+      "modeLabel": "Stage Mode",
+      "save": "Save Stage",
+      "wipHint": "Leave blank for unlimited capacity",
+      "wipLabel": "WIP Limit (1-20)"
     },
     "stageMeta": {
       "dependencyHold": "Phase Gate Hold",
@@ -440,7 +488,8 @@
     "switchToPortuguese": "PT-BR",
     "themeToDark": "Orbital Slate",
     "themeToLight": "Daylight Telemetry",
-    "toggleThemeLabel": "Toggle color theme"
+    "toggleThemeLabel": "Toggle color theme",
+    "traceability": "Traceability"
   },
   "portfolio": {
     "createMission": {
@@ -543,5 +592,29 @@
       "subtitle": "Waterfall stage-gate governance stream certifying security, accessibility, and IEEE traceability.",
       "title": "ISO/IEC 25010 & ASVS v5.0.0 Certification"
     }
+  },
+  "traceability": {
+    "allPrefixes": "All",
+    "artifactsColumn": "Linked Artifacts",
+    "empty": "No traceability references match the current search or prefix filter.",
+    "exportCsv": "Export CSV",
+    "exportJson": "Export JSON",
+    "eyebrow": "Dev-Docs-QA Synchronization Matrix",
+    "kpis": {
+      "coveragePercent": "Payload Coverage",
+      "linkedArtifacts": "Evidence Artifacts",
+      "orphanPayloads": "Orphan Payloads",
+      "totalRefs": "Indexed References"
+    },
+    "missionsColumn": "Missions",
+    "orphansEmpty": "Zero orphan payloads detected — every active payload links to a verified REQ, ADR, BC, or TST identifier.",
+    "orphansHeading": "Orphan Payloads Missing Traceability Ref",
+    "payloadsColumn": "Payloads",
+    "prefixLabel": "Prefix",
+    "refColumn": "Traceability Ref",
+    "searchPlaceholder": "Search REQ-*, ADR-*, BC-*, TST-*, mission, or payload code...",
+    "subtitle": "Live cross-reference inventory linking requirements, ADRs, bounded contexts, payloads, and verification artifacts (REQ-F-017).",
+    "title": "Spaceport Traceability Matrix",
+    "totalColumn": "Links"
   }
 }

@@ -199,14 +199,14 @@ isOneToOne: false
                   ]
                 },"missions": {
                   Row: {
-                    "active_lens": string,"created_at": string,"description": string,"id": string,"methodology_profile": NonNullable<Json>,"mission_code": string,"name": string,"program_id": string,"spaceport_id": string,"status": string,"target_launch_at": string | null,"updated_at": string
+                    "active_lens": string,"budget_currency": string,"budget_planned_cents": number,"budget_spent_cents": number,"created_at": string,"description": string,"id": string,"methodology_profile": NonNullable<Json>,"mission_code": string,"name": string,"planned_effort_points": number,"program_id": string,"spaceport_id": string,"status": string,"target_launch_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active_lens"?: string,"created_at"?: string,"description"?: string,"id"?: string,"methodology_profile"?: NonNullable<Json>,"mission_code": string,"name": string,"program_id": string,"spaceport_id": string,"status"?: string,"target_launch_at"?: string | null,"updated_at"?: string
+                    "active_lens"?: string,"budget_currency"?: string,"budget_planned_cents"?: number,"budget_spent_cents"?: number,"created_at"?: string,"description"?: string,"id"?: string,"methodology_profile"?: NonNullable<Json>,"mission_code": string,"name": string,"planned_effort_points"?: number,"program_id": string,"spaceport_id": string,"status"?: string,"target_launch_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "active_lens"?: string,"created_at"?: string,"description"?: string,"id"?: string,"methodology_profile"?: NonNullable<Json>,"mission_code"?: string,"name"?: string,"program_id"?: string,"spaceport_id"?: string,"status"?: string,"target_launch_at"?: string | null,"updated_at"?: string
+                    "active_lens"?: string,"budget_currency"?: string,"budget_planned_cents"?: number,"budget_spent_cents"?: number,"created_at"?: string,"description"?: string,"id"?: string,"methodology_profile"?: NonNullable<Json>,"mission_code"?: string,"name"?: string,"planned_effort_points"?: number,"program_id"?: string,"spaceport_id"?: string,"status"?: string,"target_launch_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {

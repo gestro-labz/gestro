@@ -111,6 +111,47 @@ export const CreateMissionArtifactInputSchema = z.object({
 
 export const GateStatusSchema = z.enum(["go", "hold", "scrub"]);
 
+export const MissionStatusSchema = z.enum([
+  "pre_launch",
+  "countdown",
+  "in_orbit",
+  "mission_complete",
+  "scrubbed",
+]);
+
+export const BudgetCurrencySchema = z.enum(["USD", "BRL", "EUR"]);
+
+export const StageModeSchema = z.enum(["iterative", "phase_gate"]);
+
+export const UpdateMissionBudgetInputSchema = z.object({
+  plannedCents: z
+    .number()
+    .int("budgetRange")
+    .min(0, "budgetRange")
+    .max(100_000_000_000, "budgetRange"),
+  spentCents: z
+    .number()
+    .int("budgetRange")
+    .min(0, "budgetRange")
+    .max(100_000_000_000, "budgetRange"),
+  currency: BudgetCurrencySchema,
+  plannedEffortPoints: z
+    .number()
+    .int("effortRange")
+    .min(0, "effortRange")
+    .max(1000, "effortRange"),
+});
+
+export const UpdateFlightStageInputSchema = z.object({
+  wipLimit: z
+    .number()
+    .int("wipLimitRange")
+    .min(1, "wipLimitRange")
+    .max(20, "wipLimitRange")
+    .nullable(),
+  stageMode: StageModeSchema,
+});
+
 export const SpaceportRoleSchema = z.enum([
   "commander",
   "flight_director",

@@ -21,6 +21,12 @@ export function createSampleMission(): Mission {
       sprintCadenceDays: 14,
       allowGateOverrideWithReason: true,
     },
+    budgetEnvelope: {
+      plannedCents: 12000000,
+      spentCents: 7850000,
+      currency: "USD",
+      plannedEffortPoints: 45,
+    },
     stages: [
       {
         id: "stage-preflight",
@@ -241,6 +247,12 @@ export function createSpaceportMissions(): readonly Mission[] {
       sprintCadenceDays: 14,
       allowGateOverrideWithReason: true,
     },
+    budgetEnvelope: {
+      plannedCents: 8000000,
+      spentCents: 6200000,
+      currency: "USD",
+      plannedEffortPoints: 25,
+    },
     stages: [
       {
         id: "gsl02-stage-preflight",
@@ -388,6 +400,12 @@ export function createSpaceportMissions(): readonly Mission[] {
       requireSequentialGates: true,
       sprintCadenceDays: 21,
       allowGateOverrideWithReason: false,
+    },
+    budgetEnvelope: {
+      plannedCents: 6000000,
+      spentCents: 5600000,
+      currency: "USD",
+      plannedEffortPoints: 20,
     },
     stages: [
       {

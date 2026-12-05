@@ -6,9 +6,12 @@ import {
   CreateMissionInputSchema,
   CreatePayloadInputSchema,
   MethodologyProfilePatchSchema,
+  MissionStatusSchema,
   OverrideLaunchGateInputSchema,
   parseTraceabilityRefs,
   UpdateCrewMemberInputSchema,
+  UpdateFlightStageInputSchema,
+  UpdateMissionBudgetInputSchema,
 } from "../validation/mission-schemas";
 
 describe("Application Validation Schemas (TST-APP-001)", () => {
@@ -167,5 +170,48 @@ describe("Application Validation Schemas (TST-APP-001)", () => {
       expect(codes).toContain("privateNetworkBlocked");
       expect(codes).toContain("traceabilityFormat");
     }
+  });
+
+  it("validates MissionStatus, UpdateMissionBudgetInput, and UpdateFlightStageInput schemas", () => {
+    expect(MissionStatusSchema.safeParse("in_orbit").success).toBe(true);
+    expect(MissionStatusSchema.safeParse("launched_invalid").success).toBe(
+      false
+    );
+
+    expect(
+      UpdateMissionBudgetInputSchema.safeParse({
+        plannedCents: 12_000_000,
+        spentCents: 7_500_000,
+        currency: "BRL",
+        plannedEffortPoints: 45,
+      }).success
+    ).toBe(true);
+
+    const badBudget = UpdateMissionBudgetInputSchema.safeParse({
+      plannedCents: -100,
+      spentCents: 500,
+      currency: "USD",
+      plannedEffortPoints: 2500,
+    });
+    expect(badBudget.success).toBe(false);
+    if (!badBudget.success) {
+      const codes = badBudget.error.issues.map((i) => i.message);
+      expect(codes).toContain("budgetRange");
+      expect(codes).toContain("effortRange");
+    }
+
+    expect(
+      UpdateFlightStageInputSchema.safeParse({
+        wipLimit: null,
+        stageMode: "iterative",
+      }).success
+    ).toBe(true);
+
+    expect(
+      UpdateFlightStageInputSchema.safeParse({
+        wipLimit: 25,
+        stageMode: "phase_gate",
+      }).success
+    ).toBe(false);
   });
 });

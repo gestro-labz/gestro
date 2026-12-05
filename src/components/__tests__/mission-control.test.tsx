@@ -352,4 +352,60 @@ describe("MissionControlWorkbench (TST-CMP-001)", () => {
       screen.queryByRole("heading", { name: "WCAG 2.2 AA Sign-Off PDF" })
     ).toBeNull();
   });
+
+  it("enforces lifecycle gate guardrail, edits budget envelope, and configures stage WIP inline", async () => {
+    render(
+      <MissionControlWorkbench
+        initialMissions={createSpaceportMissions()}
+        dict={enUS}
+      />
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: enUS.missionControl.lifecyclePanel.statuses.in_orbit,
+      })
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      enUS.missionControl.lifecyclePanel.errors.gates_not_nominal
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: enUS.missionControl.lifecyclePanel.editBudgetButton,
+      })
+    );
+    fireEvent.change(
+      screen.getByLabelText(enUS.missionControl.lifecyclePanel.plannedBudgetLabel),
+      { target: { value: "100000" } }
+    );
+    fireEvent.change(
+      screen.getByLabelText(enUS.missionControl.lifecyclePanel.spentBudgetLabel),
+      { target: { value: "110000" } }
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: enUS.missionControl.lifecyclePanel.saveBudgetButton,
+      })
+    );
+    expect((await screen.findAllByText("110%")).length).toBeGreaterThanOrEqual(
+      1
+    );
+
+    const configButtons = screen.getAllByRole("button", {
+      name: enUS.missionControl.stageConfig.button,
+    });
+    expect(configButtons[0]).toHaveAttribute("aria-describedby");
+    fireEvent.click(configButtons[0]!);
+    fireEvent.change(
+      screen.getByLabelText(enUS.missionControl.stageConfig.wipLabel),
+      { target: { value: "7" } }
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: enUS.missionControl.stageConfig.save,
+      })
+    );
+    expect(await screen.findByText(/WIP: \d+\/7/)).toBeInTheDocument();
+  });
 });

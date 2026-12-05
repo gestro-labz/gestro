@@ -66,10 +66,10 @@ flowchart LR
     P0 --> P1 --> P2 --> P3
 ```
 
-1. **Phase 0 (Current Milestone):** Establish Gestrô Labz governance, authoritative IEEE specifications, clean modular Next.js 16 + i18n (`en-US` / `pt-BR`) foundation, Supabase schema/RLS design, Space Launchpad Design System, and interactive Mission Control workbench prototype.
-2. **Phase 1 (MVP v0.1):** Connect live Supabase persistence, Spaceport multi-tenancy, mission/payload CRUD, methodology policy engine, and Go/No-Go Launch Gate workflows.
-3. **Phase 2 (Telemetry v0.5):** Introduce crew capacity balancing, resource allocation, full Dev–Docs–QA artifact linking, and Realtime collaborative updates.
-4. **Phase 3 (Orbit v1.0):** Add intelligent risk forecasting, GitHub/CI telemetry ingestion, and automated release readiness scoring aligned with ISO/IEC/IEEE 12207:2026 [4].
+1. **Phase 0 (Completed Milestone):** Established Gestrô Labz governance, authoritative IEEE specifications, Next.js 16 + i18n (`en-US` / `pt-BR`) foundation, Supabase schema/RLS design, Space Launchpad Design System, and interactive Mission Control workbench prototype.
+2. **Phase 1 (MVP v0.1 — Completed):** Connected live Supabase persistence (`sa-east-1` production + local stack), Spaceport multi-tenancy, mission/payload CRUD, methodology policy engine, and Go/No-Go Launch Gate workflows.
+3. **Phase 2 (Telemetry v0.5 — Completed):** Delivered Crew Roster management, SSRF-hardened HMAC-SHA256 Launch Gate Webhooks, Verified Engineering Milestones, Gate Override accountability, and Mission Artifacts Evidence Vault alongside Realtime updates.
+4. **Phase 3 (Orbit v1.0 — Completed / Current Baseline):** Shipped launch-gate-guarded mission lifecycle transitions, financial budget (`USD`/`BRL`/`EUR`) and planned-vs-allocated effort telemetry (`budget_overrun` diagnostics), inline per-stage WIP/mode configuration, and the Spaceport Traceability Matrix (`/[lang]/traceability`) with formula-safe CSV/JSON export aligned with ISO/IEC/IEEE 12207:2026 [4].
 
 ---
 

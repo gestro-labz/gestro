@@ -165,7 +165,7 @@ Helper predicate and bootstrap functions (defined with `SECURITY DEFINER` and pi
    - `idx_payload_items_stage_priority` on `public.payload_items (stage_id, priority)`
    - `idx_launch_gates_mission_status` on `public.launch_gates (mission_id, gate_status)`
 2. **Migration, Environment Split & Type-Sync Workflow:**
-   - All DDL changes are tracked sequentially in `supabase/migrations/*.sql` (`0001_initial_core_schema.sql`, `0002_crew_stages_and_bootstrap.sql`, `0003_enable_realtime_publication.sql`, `0004_advisor_security_performance_hardening.sql`, `0005_crew_roster_and_gate_webhooks.sql`, `0006_mission_artifacts_and_gate_overrides.sql`).
+   - All DDL changes are tracked sequentially in `supabase/migrations/*.sql` (`0001_initial_core_schema.sql`, `0002_crew_stages_and_bootstrap.sql`, `0003_enable_realtime_publication.sql`, `0004_advisor_security_performance_hardening.sql`, `0005_crew_roster_and_gate_webhooks.sql`, `0006_mission_artifacts_and_gate_overrides.sql`, `0007_mission_budget_and_lifecycle.sql` adding `budget_planned_cents`, `budget_spent_cents`, `budget_currency`, and `planned_effort_points` on `public.missions` under existing tenant RLS).
    - **Development & Testing (Local Stack):** Run `pnpm db:reset` (applies migrations and `supabase/seed.sql` with isolated test tenants) and `pnpm db:types:local`, pointing `.env.local` to `http://127.0.0.1:54321`.
    - **Production (Remote Supabase):** Link the remote project (`pnpm supabase link --project-ref <REMOTE_PROJECT_REF>`), apply migrations with `pnpm db:push:prod`, regenerate remote types via `pnpm db:types:remote`, and verify Supabase security/performance advisors (`get_advisors`).
 

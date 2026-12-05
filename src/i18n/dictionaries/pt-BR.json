@@ -107,13 +107,16 @@
         "gate_toggled": "Portão Alternado",
         "gate_webhook_dispatched": "Webhook Notificado",
         "lens_switched": "Lente Alternada",
+        "mission_budget_updated": "Orçamento Atualizado",
         "mission_created": "Missão Comissionada",
+        "mission_status_changed": "Ciclo de Vida Alterado",
         "payload_block_toggled": "Bloqueio Atualizado",
         "payload_created": "Payload Criado",
         "payload_deleted": "Payload Removido",
         "payload_moved": "Transição de Estágio",
         "payload_updated": "Payload Atualizado",
         "policy_updated": "Política Atualizada",
+        "stage_updated": "Estágio Configurado",
         "webhook_created": "Webhook Adicionado",
         "webhook_deleted": "Webhook Removido",
         "webhook_toggled": "Webhook Atualizado"
@@ -202,6 +205,10 @@
           "recommendation": "Resolva impedimentos ativos ou libere bloqueios antes de avançar para a Ascensão.",
           "title": "Payloads Bloqueados Detectados"
         },
+        "budget_overrun": {
+          "recommendation": "Revise o orçamento executado frente ao teto planejado e reequilibre o escopo antes da Ascensão.",
+          "title": "Alerta / Estouro de Orçamento da Missão"
+        },
         "crew_overallocated": {
           "recommendation": "Redistribua payloads ativos entre a tripulação disponível para manter até 100% de capacidade.",
           "title": "Tripulação Sobrecarregada (>100%)"
@@ -288,6 +295,35 @@
       }
     },
     "lensHeading": "Lente de Apresentação Metodológica",
+    "lifecyclePanel": {
+      "allocatedEffortLabel": "Esforço Alocado",
+      "budgetHeading": "Editar Envelope Financeiro e de Esforço",
+      "cancel": "Cancelar",
+      "currencyLabel": "Moeda",
+      "editBudgetButton": "Editar Orçamento",
+      "errors": {
+        "budgetRange": "Os valores de orçamento devem ser montantes não negativos válidos.",
+        "effortRange": "O esforço planejado deve estar entre 0 e 1.000 pontos.",
+        "gates_not_nominal": "Não é possível entrar Em Órbita ou Missão Concluída enquanto Portões Obrigatórios estiverem em Hold ou Scrub.",
+        "invalid_status": "Transição inválida de status de ciclo de vida da missão.",
+        "unauthorized": "Entre como membro do Spaceport para salvar atualizações de ciclo de vida ou orçamento.",
+        "wipLimitRange": "O limite de WIP deve ficar em branco (ilimitado) ou entre 1 e 20."
+      },
+      "heading": "Ciclo de Vida e Envelope Financeiro",
+      "plannedBudgetLabel": "Orçamento Planejado",
+      "plannedEffortLabel": "Esforço Planejado",
+      "saveBudgetButton": "Salvar Envelope",
+      "spentBudgetLabel": "Orçamento Executado",
+      "statuses": {
+        "countdown": "Contagem Regressiva",
+        "in_orbit": "Em Órbita",
+        "mission_complete": "Missão Concluída",
+        "pre_launch": "Pré-Lançamento",
+        "scrubbed": "Abortada (Scrub)"
+      },
+      "subheading": "Governe transições de ciclo de vida com proteção por Portões de Lançamento junto ao orçamento e esforço.",
+      "varianceLabel": "Variação de Esforço"
+    },
     "liveBanner": "Motor Supabase Ativo: Sessão autenticada sincronizada com PostgreSQL Row-Level Security.",
     "loadingTelemetry": "Sincronizando telemetria do Spaceport...",
     "milestonesPanel": {
@@ -358,6 +394,18 @@
       "completed": "Em Órbita",
       "daysUnit": "dias",
       "pointsUnit": "pts"
+    },
+    "stageConfig": {
+      "button": "Configurar",
+      "cancel": "Cancelar",
+      "errors": {
+        "wipLimitRange": "O limite WIP deve ficar em branco (ilimitado) ou ser um inteiro entre 1 e 20."
+      },
+      "heading": "Configurar Política do Estágio",
+      "modeLabel": "Modo do Estágio",
+      "save": "Salvar Estágio",
+      "wipHint": "Deixe em branco para capacidade ilimitada",
+      "wipLabel": "Limite WIP (1-20)"
     },
     "stageMeta": {
       "dependencyHold": "Retenção de Portão",
@@ -440,7 +488,8 @@
     "switchToPortuguese": "PT-BR",
     "themeToDark": "Orbital Escuro",
     "themeToLight": "Telemetria Diurna",
-    "toggleThemeLabel": "Alternar tema de cores"
+    "toggleThemeLabel": "Alternar tema de cores",
+    "traceability": "Rastreabilidade"
   },
   "portfolio": {
     "createMission": {
@@ -543,5 +592,29 @@
       "subtitle": "Fluxo de governança Stage-Gate certificando segurança, acessibilidade e rastreabilidade IEEE.",
       "title": "Certificação ISO/IEC 25010 & ASVS v5.0.0"
     }
+  },
+  "traceability": {
+    "allPrefixes": "Todos",
+    "artifactsColumn": "Artefatos Vinculados",
+    "empty": "Nenhuma referência de rastreabilidade corresponde à busca ou filtro de prefixo.",
+    "exportCsv": "Exportar CSV",
+    "exportJson": "Exportar JSON",
+    "eyebrow": "Matriz de Sincronização Dev-Docs-QA",
+    "kpis": {
+      "coveragePercent": "Cobertura de Payloads",
+      "linkedArtifacts": "Artefatos de Evidência",
+      "orphanPayloads": "Payloads Órfãos",
+      "totalRefs": "Referências Indexadas"
+    },
+    "missionsColumn": "Missões",
+    "orphansEmpty": "Zero payloads órfãos detectados — todo payload ativo referencia um identificador REQ, ADR, BC ou TST.",
+    "orphansHeading": "Payloads Órfãos sem Referência de Rastreabilidade",
+    "payloadsColumn": "Payloads",
+    "prefixLabel": "Prefixo",
+    "refColumn": "Referência",
+    "searchPlaceholder": "Buscar REQ-*, ADR-*, BC-*, TST-*, missão ou código de payload...",
+    "subtitle": "Inventário vivo de referências cruzadas conectando requisitos, ADRs, bounded contexts, payloads e evidências (REQ-F-017).",
+    "title": "Matriz de Rastreabilidade do Spaceport",
+    "totalColumn": "Vínculos"
   }
 }

@@ -111,35 +111,39 @@ BEGIN
   ON CONFLICT (id) DO NOTHING;
 
   -- 4. Missions (GSL-01, GSL-02, GSL-03 in Spaceport A; ORN-01 in Spaceport B)
-  INSERT INTO public.missions (id, spaceport_id, program_id, mission_code, name, description, status, active_lens, methodology_profile)
+  INSERT INTO public.missions (id, spaceport_id, program_id, mission_code, name, description, status, active_lens, methodology_profile, budget_planned_cents, budget_spent_cents, budget_currency, planned_effort_points)
   VALUES
     (
       v_m1, v_sp_a, v_prg_a, 'GSL-01',
       'Gestrô Mission Control v0.1',
       'Unifying Agile, Traditional, and Hybrid software lifecycle governance on a single orbital launchpad.',
       'countdown', 'hybrid',
-      '{"primaryLens":"hybrid","enforceWipLimits":true,"requireSequentialGates":true,"sprintCadenceDays":14,"allowGateOverrideWithReason":true}'::jsonb
+      '{"primaryLens":"hybrid","enforceWipLimits":true,"requireSequentialGates":true,"sprintCadenceDays":14,"allowGateOverrideWithReason":true}'::jsonb,
+      12000000, 7850000, 'USD', 45
     ),
     (
       v_m2, v_sp_a, v_prg_a, 'GSL-02',
       'Telemetry & Realtime API Orbit',
       'Scrum-driven orbital telemetry pipeline delivering real-time mission health signals.',
       'in_orbit', 'scrum',
-      '{"primaryLens":"scrum","enforceWipLimits":true,"requireSequentialGates":false,"sprintCadenceDays":14,"allowGateOverrideWithReason":true}'::jsonb
+      '{"primaryLens":"scrum","enforceWipLimits":true,"requireSequentialGates":false,"sprintCadenceDays":14,"allowGateOverrideWithReason":true}'::jsonb,
+      8000000, 6200000, 'USD', 25
     ),
     (
       v_m3, v_sp_a, v_prg_a, 'GSL-03',
       'ISO/IEC 25010 & ASVS v5.0.0 Certification',
       'Waterfall stage-gate governance stream certifying security, accessibility, and IEEE traceability.',
       'countdown', 'waterfall',
-      '{"primaryLens":"waterfall","enforceWipLimits":true,"requireSequentialGates":true,"sprintCadenceDays":21,"allowGateOverrideWithReason":false}'::jsonb
+      '{"primaryLens":"waterfall","enforceWipLimits":true,"requireSequentialGates":true,"sprintCadenceDays":21,"allowGateOverrideWithReason":false}'::jsonb,
+      6000000, 5600000, 'USD', 20
     ),
     (
       v_mb, v_sp_b, v_prg_b, 'ORN-01',
       'Orion Confidential Payload',
       'Isolated tenant mission that Spaceport A members must never access.',
       'pre_launch', 'kanban',
-      '{"primaryLens":"kanban","enforceWipLimits":true,"requireSequentialGates":false,"sprintCadenceDays":14,"allowGateOverrideWithReason":true}'::jsonb
+      '{"primaryLens":"kanban","enforceWipLimits":true,"requireSequentialGates":false,"sprintCadenceDays":14,"allowGateOverrideWithReason":true}'::jsonb,
+      5000000, 1200000, 'USD', 20
     )
   ON CONFLICT (id) DO NOTHING;
 

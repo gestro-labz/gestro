@@ -50,7 +50,10 @@ export type AuditAction =
   | "gate_webhook_dispatched"
   | "gate_overridden"
   | "artifact_attached"
-  | "artifact_removed";
+  | "artifact_removed"
+  | "mission_status_changed"
+  | "mission_budget_updated"
+  | "stage_updated";
 
 export type DiagnosticSeverity = "critical" | "warning" | "nominal";
 
@@ -59,6 +62,7 @@ export type DiagnosticCode =
   | "blocked_payloads"
   | "crew_overallocated"
   | "mandatory_gates_pending"
+  | "budget_overrun"
   | "mission_nominal";
 
 export interface MissionDiagnostic {
@@ -309,6 +313,64 @@ export interface MissionMilestone {
   metricText: string;
 }
 
+export type BudgetCurrency = "USD" | "BRL" | "EUR";
+
+export interface MissionBudgetEnvelope {
+  plannedCents: number;
+  spentCents: number;
+  currency: BudgetCurrency;
+  plannedEffortPoints: number;
+}
+
+export interface MissionBudgetTelemetry {
+  plannedCents: number;
+  spentCents: number;
+  currency: BudgetCurrency;
+  budgetUtilizationPercent: number;
+  isOverBudget: boolean;
+  plannedEffortPoints: number;
+  allocatedEffortPoints: number;
+  effortVariancePoints: number;
+  telemetryState: GateStatus;
+}
+
+export interface UpdateMissionBudgetInput {
+  plannedCents: number;
+  spentCents: number;
+  currency: BudgetCurrency;
+  plannedEffortPoints: number;
+}
+
+export interface UpdateFlightStageInput {
+  wipLimit: number | null;
+  stageMode: StageMode;
+}
+
+export type TraceabilityPrefix = "REQ" | "ADR" | "BC" | "TST";
+
+export interface TraceabilityEntry {
+  ref: string;
+  prefix: TraceabilityPrefix;
+  missionCodes: readonly string[];
+  payloadCodes: readonly string[];
+  artifactTitles: readonly string[];
+  totalLinks: number;
+}
+
+export interface OrphanPayloadSummary {
+  missionCode: string;
+  payloadCode: string;
+  title: string;
+}
+
+export interface SpaceportTraceabilityMatrix {
+  entries: readonly TraceabilityEntry[];
+  orphanPayloads: readonly OrphanPayloadSummary[];
+  totalPayloads: number;
+  tracedPayloads: number;
+  coveragePercent: number;
+}
+
 export interface Mission {
   id: string;
   spaceportId: string;
@@ -321,6 +383,7 @@ export interface Mission {
   status: MissionStatus;
   activeLens: MethodologyLens;
   methodologyProfile: MethodologyProfile;
+  budgetEnvelope?: MissionBudgetEnvelope;
   stages: readonly FlightStage[];
   payloads: readonly PayloadItem[];
   launchGates: readonly LaunchGate[];

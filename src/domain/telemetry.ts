@@ -3,6 +3,7 @@ import type {
   GateStatus,
   LaunchGate,
   Mission,
+  MissionBudgetTelemetry,
   PayloadItem,
   StageWipStatus,
   TelemetryScore,
@@ -141,5 +142,52 @@ export function calculateMissionTelemetry(mission: Mission): TelemetryScore {
     totalPoints,
     mandatoryGatesGo,
     mandatoryGatesTotal,
+  };
+}
+
+/**
+ * Computes financial burn rate and planned-vs-allocated effort telemetry for a Mission (REQ-F-020).
+ */
+export function calculateMissionBudgetTelemetry(
+  mission: Mission
+): MissionBudgetTelemetry {
+  const envelope = mission.budgetEnvelope ?? {
+    plannedCents: 0,
+    spentCents: 0,
+    currency: "USD",
+    plannedEffortPoints: 40,
+  };
+
+  const allocatedEffortPoints = mission.payloads.reduce(
+    (sum, item) => sum + item.estimatePoints,
+    0
+  );
+
+  const budgetUtilizationPercent =
+    envelope.plannedCents > 0
+      ? Math.round((envelope.spentCents / envelope.plannedCents) * 100)
+      : envelope.spentCents > 0
+        ? 101
+        : 0;
+
+  const isOverBudget = budgetUtilizationPercent > 100;
+
+  let telemetryState: GateStatus = "go";
+  if (isOverBudget) {
+    telemetryState = "scrub";
+  } else if (budgetUtilizationPercent > 85) {
+    telemetryState = "hold";
+  }
+
+  return {
+    plannedCents: envelope.plannedCents,
+    spentCents: envelope.spentCents,
+    currency: envelope.currency,
+    budgetUtilizationPercent,
+    isOverBudget,
+    plannedEffortPoints: envelope.plannedEffortPoints,
+    allocatedEffortPoints,
+    effortVariancePoints: allocatedEffortPoints - envelope.plannedEffortPoints,
+    telemetryState,
   };
 }
