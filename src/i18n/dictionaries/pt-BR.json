@@ -1,0 +1,469 @@
+{
+  "auth": {
+    "alreadySignedIn": "Sessão Orbital Ativa",
+    "callsignLabel": "Callsign do Comandante",
+    "callsignPlaceholder": "ex.: Commander-01",
+    "demoHelperHint": "Seed Local do Supabase Dev:",
+    "demoQuickFill": "Preencher Comandante Local",
+    "emailLabel": "Endereço de E-mail",
+    "emailPlaceholder": "commander@gestro.local",
+    "errors": {
+      "callsignLength": "O callsign deve ter entre 2 e 30 caracteres.",
+      "invalidCredentials": "E-mail ou senha inválidos para este Spaceport.",
+      "invalidEmail": "Informe um endereço de e-mail válido.",
+      "invalidPassword": "A senha deve ter pelo menos 6 caracteres.",
+      "passwordTooShort": "A senha deve ter pelo menos 8 caracteres.",
+      "signUpFailed": "Não foi possível provisionar a conta do Spaceport. Tente outro e-mail.",
+      "spaceportNameLength": "O nome do Spaceport deve ter entre 3 e 60 caracteres.",
+      "supabaseUnavailable": "Credenciais do Supabase não estão configuradas neste ambiente."
+    },
+    "eyebrow": "BC-01 Identidade e Tenancy de Spaceport",
+    "goToControl": "Abrir Controle de Missão",
+    "passwordLabel": "Senha",
+    "signedInAs": "Autenticado como",
+    "signInButton": "Autenticar e Entrar em Órbita",
+    "signInTab": "Entrar",
+    "signOutButton": "Sair",
+    "signUpButton": "Criar Conta e Provisionar Spaceport",
+    "signUpTab": "Criar Spaceport",
+    "spaceportNameLabel": "Nome do Novo Spaceport",
+    "spaceportNamePlaceholder": "ex.: Alpha Orbital Labs",
+    "subtitle": "Entre para conectar o Controle de Missão ao Supabase PostgreSQL local ou remoto com Row-Level Security (RLS).",
+    "title": "Controle de Acesso ao Spaceport"
+  },
+  "brand": {
+    "badge": "Ecossistema de Base Espacial",
+    "name": "Gestrô",
+    "org": "Gestrô Labz",
+    "slogan": "Gestão inteligente, projetos que decolam!"
+  },
+  "footer": {
+    "standards": "Alinhado a ISO/IEC/IEEE 12207:2026 · ISO/IEC 25010:2023 · OWASP ASVS v5.0.0 · WCAG 2.2 AA",
+    "tagline": "Gestrô Labz — Construído com rigor ISO/IEC/IEEE e clareza de Base de Lançamento Espacial."
+  },
+  "landing": {
+    "eyebrow": "Fundação da Fase 0 • Núcleo Agnóstico a Metodologias",
+    "pillars": {
+      "agnosticBody": "Projete os mesmos payloads em quadros de fluxo Kanban, órbitas de Sprint Scrum, linhas de tempo Waterfall e painéis Híbridos sem duplicar dados.",
+      "agnosticTitle": "Motor Agnóstico a Metodologias",
+      "launchpadBody": "Telemetria lúdica calibrada para clareza cognitiva, paridade entre temas claro/escuro e acessibilidade WCAG 2.2 AA.",
+      "launchpadTitle": "Experiência Mission Control",
+      "syncBody": "Portões de Lançamento obrigatórios validam checagens estáticas, rastreabilidade técnica IEEE e evidências de QA antes de certificar a decolagem.",
+      "syncTitle": "Sincronia Dev · Docs · QA"
+    },
+    "pillarsHeading": "Projetado para Sincronia Total do Ciclo de Vida",
+    "primaryCta": "Abrir Controle de Missão",
+    "secondaryCta": "Explorar Arquitetura e Telemetria",
+    "subtitle": "O Gestrô unifica entregas Ágeis, Tradicionais e Híbridas sob um único motor de Base de Lançamento Espacial — sincronizando engenharia, documentação técnica IEEE e portões de qualidade em tempo real.",
+    "telemetryPreviewSubtitle": "Telemetria determinística da Missão Modelo GSL-01",
+    "telemetryPreviewTitle": "Prévia de Prontidão Pré-Voo",
+    "title": "Comande cada missão de software do blueprint à órbita."
+  },
+  "missionControl": {
+    "auditPanel": {
+      "actions": {
+        "crew_added": "Tripulante Adicionado",
+        "crew_removed": "Tripulante Removido",
+        "crew_updated": "Tripulante Atualizado",
+        "gate_created": "Portão Criado",
+        "gate_toggled": "Portão Alternado",
+        "gate_webhook_dispatched": "Webhook Notificado",
+        "lens_switched": "Lente Alternada",
+        "mission_created": "Missão Comissionada",
+        "payload_block_toggled": "Bloqueio Atualizado",
+        "payload_created": "Payload Criado",
+        "payload_deleted": "Payload Removido",
+        "payload_moved": "Transição de Estágio",
+        "payload_updated": "Payload Atualizado",
+        "policy_updated": "Política Atualizada",
+        "webhook_created": "Webhook Adicionado",
+        "webhook_deleted": "Webhook Removido",
+        "webhook_toggled": "Webhook Atualizado"
+      },
+      "empty": "Nenhuma transição de telemetria registrada nesta sessão ainda.",
+      "heading": "Log de Telemetria de Auditoria",
+      "subheading": "Trilha operacional append-only das transições recentes de payloads, portões e políticas."
+    },
+    "createGate": {
+      "cancel": "Cancelar",
+      "categoryLabel": "Categoria",
+      "errors": {
+        "gateTitleLength": "O critério do portão deve ter entre 3 e 120 caracteres."
+      },
+      "heading": "Adicionar Portão Pré-Voo",
+      "mandatoryLabel": "Obrigatório para certificação Go/No-Go",
+      "newGateButton": "Novo Portão",
+      "submit": "Salvar Portão",
+      "titleLabel": "Critério do Portão",
+      "titlePlaceholder": "ex.: Verificar Cabeçalhos CSP e HSTS"
+    },
+    "createPayload": {
+      "assigneeLabel": "Callsign Responsável",
+      "assigneePlaceholder": "ex.: Crew-01",
+      "cancel": "Cancelar",
+      "errors": {
+        "assigneeRequired": "O callsign responsável deve ter entre 2 e 40 caracteres.",
+        "estimateRange": "Os pontos devem ser um número inteiro entre 0 e 100.",
+        "stageRequired": "Selecione um Estágio de Voo válido.",
+        "summaryLength": "O resumo deve ter no máximo 280 caracteres.",
+        "titleLength": "O título deve ter entre 3 e 120 caracteres.",
+        "traceabilityFormat": "As tags devem seguir o padrão REQ-*, ADR-*, BC-* ou TST-*."
+      },
+      "heading": "Preparar Novo Payload da Missão",
+      "pointsLabel": "Pontos Estimados (0-100)",
+      "priorityLabel": "Prioridade",
+      "stageLabel": "Estágio Inicial de Voo",
+      "submit": "Adicionar Payload ao Estágio",
+      "summaryLabel": "Resumo Operacional",
+      "summaryPlaceholder": "Breve escopo, critérios de aceite ou nota de entrega...",
+      "titleLabel": "Título do Payload",
+      "titlePlaceholder": "ex.: Implementar Canal de Telemetria Realtime",
+      "traceabilityLabel": "Refs de Rastreabilidade (separadas por vírgula)",
+      "traceabilityPlaceholder": "ex.: REQ-F-010, ADR-0003",
+      "typeLabel": "Tipo de Payload"
+    },
+    "crewPanel": {
+      "activePayloadsLabel": "Payloads ativos",
+      "addButton": "Adicionar Tripulante",
+      "addHeading": "Adicionar Tripulante ao Spaceport",
+      "callsignLabel": "Callsign",
+      "callsignPlaceholder": "ex.: Telemetria-04",
+      "cancel": "Cancelar",
+      "capacityInputLabel": "Capacidade Máxima em Pontos (1-50)",
+      "capacityLabel": "Capacidade",
+      "deleteButton": "Remover tripulante",
+      "editButton": "Editar tripulante",
+      "errors": {
+        "callsignLength": "O callsign deve ter entre 2 e 40 caracteres.",
+        "cannot_remove_last": "Pelo menos um tripulante deve permanecer na escala.",
+        "cannot_remove_linked": "Membros vinculados a uma conta autenticada não podem ser removidos.",
+        "capacityRange": "A capacidade máxima deve ser um inteiro entre 1 e 50.",
+        "duplicate_callsign": "Já existe um tripulante com este callsign neste Spaceport."
+      },
+      "heading": "Capacidade e Alocação da Tripulação",
+      "linkedBadge": "Conta Vinculada",
+      "nominalBadge": "Nominal",
+      "overAllocatedBadge": "Sobrecarregado",
+      "roleLabel": "Papel no Spaceport",
+      "roles": {
+        "architect": "Arquiteto de Missão",
+        "commander": "Comandante da Base",
+        "crew": "Tripulação de Lançamento",
+        "flight_director": "Diretor de Voo",
+        "observer": "Observador",
+        "qa_officer": "Oficial de Segurança e QA"
+      },
+      "saveAdd": "Salvar Tripulante",
+      "saveEdit": "Atualizar Tripulante",
+      "subheading": "Equilíbrio de carga em tempo real nos estágios ativos (payloads em órbita já concluídos)."
+    },
+    "diagnostics": {
+      "affectedLabel": "Afetados",
+      "codes": {
+        "blocked_payloads": {
+          "recommendation": "Resolva impedimentos ativos ou libere bloqueios antes de avançar para a Ascensão.",
+          "title": "Payloads Bloqueados Detectados"
+        },
+        "crew_overallocated": {
+          "recommendation": "Redistribua payloads ativos entre a tripulação disponível para manter até 100% de capacidade.",
+          "title": "Tripulação Sobrecarregada (>100%)"
+        },
+        "mandatory_gates_pending": {
+          "recommendation": "Verifique os portões de Dev, Docs, QA e Segurança para liberar o status Nominal Go.",
+          "title": "Portões Obrigatórios Pendentes de Go"
+        },
+        "mission_nominal": {
+          "recommendation": "Todos os sinais de WIP, bloqueios, capacidade e portões obrigatórios estão nominais.",
+          "title": "Todos os Diagnósticos de Voo Nominais"
+        },
+        "wip_exceeded": {
+          "recommendation": "Conclua itens em andamento para Órbita antes de puxar novo trabalho em raias limitadas.",
+          "title": "Limite de WIP do Estágio Atingido / Excedido"
+        }
+      },
+      "heading": "Diagnóstico Inteligente de Riscos e Gargalos",
+      "severities": {
+        "critical": "Crítico",
+        "nominal": "Nominal",
+        "warning": "Atenção"
+      },
+      "subheading": "Heurísticas determinísticas analisando pressão de WIP, bloqueios, capacidade e portões."
+    },
+    "editPayload": {
+      "assigneeLabel": "Callsign",
+      "cancel": "Cancelar",
+      "editButton": "Editar payload",
+      "pointsLabel": "Pontos",
+      "priorityLabel": "Prioridade",
+      "save": "Salvar alterações",
+      "summaryLabel": "Resumo",
+      "titleLabel": "Título"
+    },
+    "eyebrow": "Bancada de Controle de Missão",
+    "gatesPanel": {
+      "advisory": "Consultivo",
+      "categories": {
+        "dev": "DEV",
+        "docs": "DOCS",
+        "qa": "QA",
+        "security": "SEG"
+      },
+      "heading": "Portões Pré-Voo (Dev · Docs · QA)",
+      "mandatory": "Obrigatório",
+      "subheading": "Clique em qualquer portão para alternar Hold -> Go -> Scrub e observar a telemetria em tempo real."
+    },
+    "kpis": {
+      "gateStatus": "Status do Portão de Voo",
+      "payloadOrbit": "Payloads em Órbita",
+      "storyPoints": "Velocidade / Pontos",
+      "wipHealth": "WIP e Bloqueios"
+    },
+    "lensAriaLabel": "Selecionar lente de apresentação metodológica",
+    "lenses": {
+      "hybrid": {
+        "description": "Painel de Voo Unificado combinando raias iterativas de execução com portões formais de governança.",
+        "label": "Híbrido"
+      },
+      "kanban": {
+        "description": "Colunas de fluxo contínuo com limites de Work-In-Progress (WIP) ao vivo e telemetria de gargalos.",
+        "label": "Kanban"
+      },
+      "scrum": {
+        "description": "Visão de Órbita de Sprint com entregas em ciclos fixos, pontos comprometidos vs. concluídos e Definition of Done.",
+        "label": "Scrum"
+      },
+      "waterfall": {
+        "description": "Linha do tempo sequencial Stage-Gate acompanhando dependências entre fases e aprovações formais.",
+        "label": "Waterfall"
+      }
+    },
+    "lensHeading": "Lente de Apresentação Metodológica",
+    "liveBanner": "Motor Supabase Ativo: Sessão autenticada sincronizada com PostgreSQL Row-Level Security.",
+    "loadingTelemetry": "Sincronizando telemetria do Spaceport...",
+    "missionLabel": "Missão Ativa",
+    "missionSelectorLabel": "Alternar Missão Ativa",
+    "modeBanner": "Motor de Protótipo: Executando sobre fixtures determinísticas de domínio da Fase 0 (pronto para vínculo com Supabase RLS).",
+    "payloadActions": {
+      "blockedBadge": "Bloqueado",
+      "blockPayload": "Marcar bloqueio",
+      "deletePayload": "Remover payload",
+      "moveBack": "Retornar estágio",
+      "moveForward": "Avançar estágio",
+      "pointsShort": "pts",
+      "unblockPayload": "Liberar bloqueio"
+    },
+    "payloadTypes": {
+      "defect": "Defeito",
+      "doc": "Spec / Doc",
+      "feature": "Funcionalidade",
+      "gate_evidence": "Evidência de Gate",
+      "risk": "Risco",
+      "task": "Tarefa"
+    },
+    "policies": {
+      "enforceWipLimits": "Aplicar Limites de WIP",
+      "heading": "Políticas de Governança ao Vivo",
+      "requireSequentialGates": "Exigir Portões Sequenciais"
+    },
+    "priorities": {
+      "critical": "Crítica",
+      "high": "Alta",
+      "low": "Baixa",
+      "medium": "Média"
+    },
+    "readinessLabel": "Prontidão de Lançamento",
+    "readinessValueText": "{percent}% de Prontidão de Lançamento",
+    "realtimeBadge": "Sincronia Realtime Ativa",
+    "scrumStrip": {
+      "cadence": "Cadência da Sprint",
+      "committed": "Comprometido",
+      "completed": "Em Órbita",
+      "daysUnit": "dias",
+      "pointsUnit": "pts"
+    },
+    "stageMeta": {
+      "dependencyHold": "Retenção de Portão",
+      "emptyStage": "Nenhum payload posicionado nesta raia.",
+      "modeIterative": "Raia Iterativa",
+      "modePhaseGate": "Stage-Gate",
+      "unlimited": "Sem Limite",
+      "wipLabel": "WIP"
+    },
+    "statuses": {
+      "go": "Nominal · Go",
+      "hold": "Atenção · Hold",
+      "scrub": "Crítico · Scrub"
+    },
+    "toolbar": {
+      "allPriorities": "Todas as Prioridades",
+      "allTypes": "Todos os Tipos",
+      "clearFilters": "Limpar filtros",
+      "newPayloadButton": "Novo Payload",
+      "onlyBlocked": "Somente bloqueados",
+      "priorityLabel": "Prioridade",
+      "resetBaseline": "Restaurar Linha de Base",
+      "searchLabel": "Buscar payloads",
+      "searchPlaceholder": "Filtrar por código, título, responsável ou REQ/ADR...",
+      "showingCount": "Exibindo {visible} de {total} payloads",
+      "typeLabel": "Tipo"
+    },
+    "waterfallStrip": {
+      "phasesBlocked": "Retenções de Portão / Dependência",
+      "phasesCleared": "Fases Liberadas",
+      "phasesTotal": "Total de Fases"
+    },
+    "webhooksPanel": {
+      "activateButton": "Ativar",
+      "activeBadge": "Ativo",
+      "addButton": "Novo Webhook",
+      "addHeading": "Registrar Webhook de Notificação de Portões",
+      "cancel": "Cancelar",
+      "deleteButton": "Remover webhook",
+      "deliveriesEmpty": "Nenhuma notificação de portão disparada ainda.",
+      "deliveriesHeading": "Notificações Recentes de Portões",
+      "deliveryStatuses": {
+        "delivered": "Entregue",
+        "failed": "Falhou",
+        "recorded": "Registrado",
+        "skipped_ssrf": "Bloqueado (SSRF)"
+      },
+      "empty": "Nenhum webhook externo configurado ainda.",
+      "errors": {
+        "httpsRequired": "O endpoint do webhook deve usar HTTPS.",
+        "invalidWebhookUrl": "Informe uma URL HTTPS válida para o webhook.",
+        "privateNetworkBlocked": "Alvos privados, loopback ou locais são bloqueados por proteção SSRF.",
+        "subscribedStatusesRequired": "Selecione ao menos um status gatilho.",
+        "webhookLabelLength": "O rótulo do webhook deve ter entre 2 e 80 caracteres."
+      },
+      "heading": "Webhooks e Notificações de Portões",
+      "labelInput": "Rótulo do Webhook",
+      "labelPlaceholder": "ex.: Alertas de Segurança de Release",
+      "pauseButton": "Pausar",
+      "pausedBadge": "Pausado",
+      "secretSignedBadge": "Assinado HMAC-SHA256",
+      "statusTriggersLabel": "Notificar no Status do Portão",
+      "subheading": "Notificações HTTPS assinadas e trilha append-only sempre que um Portão alternar Go, Hold ou Scrub.",
+      "submit": "Salvar Webhook",
+      "urlInput": "URL HTTPS de Destino",
+      "urlPlaceholder": "https://hooks.example.com/gestro-gates"
+    }
+  },
+  "nav": {
+    "auth": "Entrar",
+    "launchpad": "Base de Lançamento",
+    "liveDbBadge": "Supabase RLS Ativo",
+    "localeLabel": "Idioma",
+    "missionControl": "Controle de Missão",
+    "portfolio": "Portfólio",
+    "prototypeBadge": "Protótipo Local",
+    "signOut": "Sair",
+    "skipToContent": "Ir para o conteúdo principal",
+    "switchToEnglish": "EN",
+    "switchToPortuguese": "PT-BR",
+    "themeToDark": "Orbital Escuro",
+    "themeToLight": "Telemetria Diurna",
+    "toggleThemeLabel": "Alternar tema de cores"
+  },
+  "portfolio": {
+    "createMission": {
+      "cadenceLabel": "Cadência de Sprint (7-30 dias)",
+      "cancel": "Cancelar",
+      "enforceWip": "Aplicar Limites de WIP",
+      "errors": {
+        "cadenceRange": "A cadência da sprint deve ser um inteiro entre 7 e 30 dias.",
+        "subtitleLength": "O resumo da missão deve ter no máximo 240 caracteres.",
+        "titleLength": "O título da missão deve ter entre 3 e 100 caracteres."
+      },
+      "heading": "Comissionar Nova Missão Espacial",
+      "lensLabel": "Lente Metodológica Principal",
+      "requireGates": "Exigir Portões Sequenciais",
+      "submit": "Comissionar Missão",
+      "subtitleLabel": "Resumo da Missão",
+      "subtitlePlaceholder": "Descreva o escopo, modelo de governança e resultado esperado...",
+      "titleLabel": "Título da Missão",
+      "titlePlaceholder": "ex.: Pipeline de Telemetria Orbital v0.2"
+    },
+    "eyebrow": "BC-02 Portfólio da Base Espacial • Comando Multimissão",
+    "gatesLabel": "Portões Obrigatórios",
+    "kpis": {
+      "avgReadiness": "Prontidão Média",
+      "nominalMissions": "Missões Nominais Go",
+      "overAllocatedCrew": "Tripulação Sobrecarregada",
+      "totalMissions": "Missões Ativas"
+    },
+    "newMissionButton": "Nova Missão",
+    "openMissionControl": "Abrir no Controle de Missão",
+    "payloadsLabel": "Payloads em Órbita",
+    "resetSpaceport": "Restaurar Base Espacial",
+    "subtitle": "Governe missões Scrum, Kanban, Waterfall e Híbridas a partir de uma única Base Espacial equilibrando a capacidade da tripulação em tempo real.",
+    "title": "Portfólio de Missões da Base Espacial"
+  },
+  "sampleMission": {
+    "gates": {
+      "devTypesLint": "TypeScript, ESLint e Build Next.js 16 Nominais",
+      "docsI18nParity": "Paridade dos Dicionários en-US / pt-BR Verificada",
+      "docsIeeeSync": "Especificações IEEE e Matriz de Rastreabilidade Sincronizadas",
+      "qaA11yContrast": "Aprovação de Contraste e Navegação por Teclado WCAG 2.2 AA",
+      "qaDomainCoverage": "Testes Unitários do Motor de Domínio Aprovados (100%)",
+      "secRlsPolicies": "Revisão de Supabase RLS e OWASP ASVS v5.0.0"
+    },
+    "payloads": {
+      "pay101Summary": "Definir invariantes de Spaceport, Mission, FlightStage e LaunchGate sem acoplamento a frameworks.",
+      "pay101Title": "Estabelecer Núcleo DDD Agnóstico a Metodologias",
+      "pay102Summary": "Implementar negociação de idioma em src/proxy.ts e cache de shell estático para en-US e pt-BR.",
+      "pay102Title": "Configurar Proxy Next.js 16 e Roteamento Bilíngue",
+      "pay103Summary": "Auditar predicados de Row-Level Security por spaceport_id e trilha append-only em audit_events.",
+      "pay103Title": "Verificar Políticas RLS Multi-Tenant no Supabase",
+      "pay104Summary": "Confirmar paletas Orbital Escuro e Telemetria Diurna em contraste e atributos ARIA de medidores.",
+      "pay104Title": "Validar Contraste WCAG 2.2 AA e Foco por Teclado",
+      "pay105Summary": "Permitir alternância instantânea entre visões Kanban, Scrum, Waterfall e Híbrida.",
+      "pay105Title": "Construir Motor de Projeção de Lentes Metodológicas",
+      "pay106Summary": "Garantir sinal de Atenção quando payloads ativos atingirem o limite WIP do estágio.",
+      "pay106Title": "Resolver Caso de Borda no Alerta de Limite WIP",
+      "pay107Summary": "Alinhar identificadores de SRS, SAD, ADRs e estratégia de QA em docs/README.md.",
+      "pay107Title": "Sincronizar Referências IEEE e Matriz de Rastreabilidade",
+      "pay108Summary": "Isolar leituras DAL de sessão em fronteiras Suspense mantendo o shell estático instantâneo.",
+      "pay108Title": "Mitigar Risco de Latência na Telemetria de Sessão"
+    },
+    "sprints": {
+      "backlog": "Backlog da Missão",
+      "deployed": "Entrega em Órbita",
+      "orbitOne": "Órbita Sprint 01",
+      "verification": "Verificação Stage-Gate"
+    },
+    "stages": {
+      "ascent": "Portão de QA na Ascensão",
+      "ignition": "Ignição e Construção",
+      "orbit": "Em Órbita",
+      "preflight": "Preparação Pré-Voo"
+    },
+    "subtitle": "Unificando governança Ágil, Tradicional e Híbrida do ciclo de vida de software em uma única base espacial.",
+    "title": "Gestrô Controle de Missão v0.1"
+  },
+  "sampleMissions": {
+    "gsl02": {
+      "pay201Summary": "Estabelecer fluxo de telemetria de baixa latência e canais isolados por RLS.",
+      "pay201Title": "Lançar Barramento de Eventos Realtime",
+      "pay202Summary": "Expor endpoints determinísticos Go/Hold/Scrub para consolidação do portfólio.",
+      "pay202Title": "Publicar Agregador de Saúde de Missão",
+      "pay203Summary": "Renderizar medidores SVG orbitais com semântica ARIA WCAG 2.2 AA.",
+      "pay203Title": "Entregar Primitivos de Medidor Orbital",
+      "pay204Summary": "Documentar contratos de telemetria e SLAs de latência em specs IEEE en-US.",
+      "pay204Title": "Redigir Especificação de Telemetria",
+      "subtitle": "Pipeline de telemetria orbital conduzido em Scrum entregando sinais de saúde em tempo real.",
+      "title": "Órbita de Telemetria & API Realtime"
+    },
+    "gsl03": {
+      "pay301Summary": "Executar verificação de sessão OWASP ASVS v5.0.0, CSP e isolamento multi-tenant.",
+      "pay301Title": "Concluir Auditoria de Segurança OWASP ASVS v5.0.0",
+      "pay302Summary": "Validar navegação por teclado e contraste >= 4.5:1 em ambos os temas.",
+      "pay302Title": "Certificar Acessibilidade WCAG 2.2 AA",
+      "pay303Summary": "Verificar cobertura 100% de rastreabilidade REQ-* -> TST-* em docs/README.md.",
+      "pay303Title": "Finalizar Auditoria de Rastreabilidade ISO/IEC 25010",
+      "pay304Summary": "Configurar checklist de promoção em produção e runbook de rollback.",
+      "pay304Title": "Aprovar Runbook de Lançamento Stage-Gate",
+      "subtitle": "Fluxo de governança Stage-Gate certificando segurança, acessibilidade e rastreabilidade IEEE.",
+      "title": "Certificação ISO/IEC 25010 & ASVS v5.0.0"
+    }
+  }
+}

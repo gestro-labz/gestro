@@ -1,0 +1,469 @@
+{
+  "auth": {
+    "alreadySignedIn": "Active Orbital Session",
+    "callsignLabel": "Commander Callsign",
+    "callsignPlaceholder": "e.g., Commander-01",
+    "demoHelperHint": "Local Supabase Dev Seed:",
+    "demoQuickFill": "Fill Local Commander",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "commander@gestro.local",
+    "errors": {
+      "callsignLength": "Callsign must be between 2 and 30 characters.",
+      "invalidCredentials": "Invalid email or password for this Spaceport.",
+      "invalidEmail": "Enter a valid email address.",
+      "invalidPassword": "Password must be at least 6 characters.",
+      "passwordTooShort": "Password must be at least 8 characters.",
+      "signUpFailed": "Could not provision Spaceport account. Try another email.",
+      "spaceportNameLength": "Spaceport name must be between 3 and 60 characters.",
+      "supabaseUnavailable": "Supabase credentials are not configured in this environment."
+    },
+    "eyebrow": "BC-01 Identity & Spaceport Tenancy",
+    "goToControl": "Open Mission Control",
+    "passwordLabel": "Password",
+    "signedInAs": "Authenticated as",
+    "signInButton": "Authenticate & Enter Orbit",
+    "signInTab": "Sign In",
+    "signOutButton": "Sign Out",
+    "signUpButton": "Create Account & Bootstrap Spaceport",
+    "signUpTab": "Create Spaceport",
+    "spaceportNameLabel": "New Spaceport Name",
+    "spaceportNamePlaceholder": "e.g., Alpha Orbital Labs",
+    "subtitle": "Sign in to bind Mission Control to live local or remote Supabase PostgreSQL with strict Row-Level Security (RLS).",
+    "title": "Spaceport Access Control"
+  },
+  "brand": {
+    "badge": "Space Launchpad Ecosystem",
+    "name": "Gestrô",
+    "org": "Gestrô Labz",
+    "slogan": "Smart management, projects that take off!"
+  },
+  "footer": {
+    "standards": "Aligned with ISO/IEC/IEEE 12207:2026 · ISO/IEC 25010:2023 · OWASP ASVS v5.0.0 · WCAG 2.2 AA",
+    "tagline": "Gestrô Labz — Built with ISO/IEC/IEEE lifecycle rigor and Space Launchpad clarity."
+  },
+  "landing": {
+    "eyebrow": "Phase 0 Mission Foundation • Methodology-Agnostic Core",
+    "pillars": {
+      "agnosticBody": "Project the exact same payloads across Kanban flow boards, Scrum sprint orbits, Waterfall stage-gates, and Hybrid flight decks without duplicating data.",
+      "agnosticTitle": "Methodology-Agnostic Engine",
+      "launchpadBody": "Playful Space Launchpad telemetry calibrated for cognitive clarity, dual-theme parity, and WCAG 2.2 AA accessibility.",
+      "launchpadTitle": "Purposeful Mission Control UX",
+      "syncBody": "Mandatory Launch Gates verify static checks, IEEE technical documentation traceability, and quality evidence before certifying liftoff.",
+      "syncTitle": "Dev · Docs · QA Synchronization"
+    },
+    "pillarsHeading": "Built for Integrated Lifecycle Synchronization",
+    "primaryCta": "Launch Mission Control",
+    "secondaryCta": "Inspect Architecture & Telemetry",
+    "subtitle": "Gestrô unifies Agile, Traditional, and Hybrid delivery under a single Space Launchpad engine—synchronizing engineering, IEEE technical documentation, and quality gates in real time.",
+    "telemetryPreviewSubtitle": "Sample Mission GSL-01 deterministic telemetry",
+    "telemetryPreviewTitle": "Live Pre-Flight Readiness Preview",
+    "title": "Command every software mission from blueprint to orbit."
+  },
+  "missionControl": {
+    "auditPanel": {
+      "actions": {
+        "crew_added": "Crew Added",
+        "crew_removed": "Crew Removed",
+        "crew_updated": "Crew Updated",
+        "gate_created": "Launch Gate Created",
+        "gate_toggled": "Launch Gate Cycled",
+        "gate_webhook_dispatched": "Webhook Notified",
+        "lens_switched": "Lens Switched",
+        "mission_created": "Mission Commissioned",
+        "payload_block_toggled": "Blocker Updated",
+        "payload_created": "Payload Created",
+        "payload_deleted": "Payload Removed",
+        "payload_moved": "Stage Transition",
+        "payload_updated": "Payload Updated",
+        "policy_updated": "Policy Updated",
+        "webhook_created": "Webhook Added",
+        "webhook_deleted": "Webhook Removed",
+        "webhook_toggled": "Webhook Updated"
+      },
+      "empty": "No telemetry transitions recorded yet in this session.",
+      "heading": "Mission Audit Telemetry Log",
+      "subheading": "Append-only operational trail of recent payload, gate, and policy transitions."
+    },
+    "createGate": {
+      "cancel": "Cancel",
+      "categoryLabel": "Category",
+      "errors": {
+        "gateTitleLength": "Gate title must be between 3 and 120 characters."
+      },
+      "heading": "Add Pre-Flight Launch Gate",
+      "mandatoryLabel": "Mandatory for Go/No-Go certification",
+      "newGateButton": "Add Launch Gate",
+      "submit": "Save Launch Gate",
+      "titleLabel": "Gate Criterion",
+      "titlePlaceholder": "e.g., Verify CSP & HSTS Headers"
+    },
+    "createPayload": {
+      "assigneeLabel": "Assignee Callsign",
+      "assigneePlaceholder": "e.g., Crew-01",
+      "cancel": "Cancel",
+      "errors": {
+        "assigneeRequired": "Assignee callsign must be between 2 and 40 characters.",
+        "estimateRange": "Estimate points must be a whole number from 0 to 100.",
+        "stageRequired": "Select a valid Flight Stage.",
+        "summaryLength": "Summary must be 280 characters or fewer.",
+        "titleLength": "Title must be between 3 and 120 characters.",
+        "traceabilityFormat": "Traceability tags must match REQ-*, ADR-*, BC-*, or TST-*."
+      },
+      "heading": "Stage New Mission Payload",
+      "pointsLabel": "Estimate Points (0-100)",
+      "priorityLabel": "Priority",
+      "stageLabel": "Initial Flight Stage",
+      "submit": "Add Payload to Stage",
+      "summaryLabel": "Operational Summary",
+      "summaryPlaceholder": "Brief scope, acceptance criteria, or deliverable note...",
+      "titleLabel": "Payload Title",
+      "titlePlaceholder": "e.g., Implement Realtime Telemetry Channel",
+      "traceabilityLabel": "Traceability Refs (comma-separated)",
+      "traceabilityPlaceholder": "e.g., REQ-F-010, ADR-0003",
+      "typeLabel": "Payload Type"
+    },
+    "crewPanel": {
+      "activePayloadsLabel": "Active payloads",
+      "addButton": "Add Crew Member",
+      "addHeading": "Add Spaceport Crew Member",
+      "callsignLabel": "Callsign",
+      "callsignPlaceholder": "e.g., Telemetry-04",
+      "cancel": "Cancel",
+      "capacityInputLabel": "Max Capacity Points (1-50)",
+      "capacityLabel": "Capacity",
+      "deleteButton": "Remove crew member",
+      "editButton": "Edit crew member",
+      "errors": {
+        "callsignLength": "Callsign must be between 2 and 40 characters.",
+        "cannot_remove_last": "At least one crew member must remain on the roster.",
+        "cannot_remove_linked": "Authenticated account memberships cannot be removed from the roster.",
+        "capacityRange": "Max capacity points must be a whole number from 1 to 50.",
+        "duplicate_callsign": "A crew member with that callsign already exists in this Spaceport."
+      },
+      "heading": "Launch Crew Capacity & Allocation",
+      "linkedBadge": "Linked Account",
+      "nominalBadge": "Nominal",
+      "overAllocatedBadge": "Over-Allocated",
+      "roleLabel": "Spaceport Role",
+      "roles": {
+        "architect": "Mission Architect",
+        "commander": "Spaceport Commander",
+        "crew": "Launch Crew",
+        "flight_director": "Flight Director",
+        "observer": "Observer",
+        "qa_officer": "Safety & QA Officer"
+      },
+      "saveAdd": "Save Crew Member",
+      "saveEdit": "Update Crew",
+      "subheading": "Real-time workload balance across active flight stages (orbit payloads cleared)."
+    },
+    "diagnostics": {
+      "affectedLabel": "Affected",
+      "codes": {
+        "blocked_payloads": {
+          "recommendation": "Resolve active impediments or clear blockers before advancing to Ascent.",
+          "title": "Blocked Payloads Detected"
+        },
+        "crew_overallocated": {
+          "recommendation": "Rebalance active payloads across available Launch Crew to stay within 100% capacity.",
+          "title": "Crew Capacity Over-Allocated (>100%)"
+        },
+        "mandatory_gates_pending": {
+          "recommendation": "Verify Dev, Docs, QA, and Security gates to transition mission status to Nominal Go.",
+          "title": "Mandatory Launch Gates Pending Go"
+        },
+        "mission_nominal": {
+          "recommendation": "All monitored WIP, blocker, capacity, and mandatory gate signals are green.",
+          "title": "All Flight Diagnostics Nominal"
+        },
+        "wip_exceeded": {
+          "recommendation": "Finish or pull staged items into Orbit before starting new work in constrained lanes.",
+          "title": "Stage WIP Threshold Reached / Exceeded"
+        }
+      },
+      "heading": "Intelligent Risk & Bottleneck Diagnostics",
+      "severities": {
+        "critical": "Critical",
+        "nominal": "Nominal",
+        "warning": "Warning"
+      },
+      "subheading": "Deterministic telemetry heuristics scanning WIP pressure, blockers, capacity, and gate readiness."
+    },
+    "editPayload": {
+      "assigneeLabel": "Callsign",
+      "cancel": "Cancel",
+      "editButton": "Edit payload",
+      "pointsLabel": "Points",
+      "priorityLabel": "Priority",
+      "save": "Save changes",
+      "summaryLabel": "Summary",
+      "titleLabel": "Title"
+    },
+    "eyebrow": "Mission Control Workbench",
+    "gatesPanel": {
+      "advisory": "Advisory",
+      "categories": {
+        "dev": "DEV",
+        "docs": "DOCS",
+        "qa": "QA",
+        "security": "SEC"
+      },
+      "heading": "Pre-Flight Launch Gates (Dev · Docs · QA)",
+      "mandatory": "Mandatory",
+      "subheading": "Click any gate to cycle Hold -> Go -> Scrub and observe live readiness telemetry."
+    },
+    "kpis": {
+      "gateStatus": "Flight Gate Status",
+      "payloadOrbit": "Payloads in Orbit",
+      "storyPoints": "Velocity / Points",
+      "wipHealth": "WIP & Blockers"
+    },
+    "lensAriaLabel": "Select methodology presentation lens",
+    "lenses": {
+      "hybrid": {
+        "description": "Unified Flight Deck combining iterative execution lanes with upstream/downstream governance gates.",
+        "label": "Hybrid"
+      },
+      "kanban": {
+        "description": "Continuous flow columns with live Work-In-Progress (WIP) limits and bottleneck telemetry.",
+        "label": "Kanban"
+      },
+      "scrum": {
+        "description": "Time-boxed Sprint Orbit view tracking committed vs. completed points and Definition of Done.",
+        "label": "Scrum"
+      },
+      "waterfall": {
+        "description": "Sequential Stage-Gate timeline tracking phase dependencies and formal gate clearances.",
+        "label": "Waterfall"
+      }
+    },
+    "lensHeading": "Methodology Presentation Lens",
+    "liveBanner": "Live Supabase Engine: Authenticated session synced with PostgreSQL Row-Level Security.",
+    "loadingTelemetry": "Synchronizing Spaceport telemetry...",
+    "missionLabel": "Active Mission",
+    "missionSelectorLabel": "Switch Active Mission",
+    "modeBanner": "Prototype Engine: Running on deterministic Phase 0 domain fixtures (ready for Supabase RLS binding).",
+    "payloadActions": {
+      "blockedBadge": "Blocked",
+      "blockPayload": "Flag blocker",
+      "deletePayload": "Remove payload",
+      "moveBack": "Return stage",
+      "moveForward": "Advance stage",
+      "pointsShort": "pts",
+      "unblockPayload": "Clear blocker"
+    },
+    "payloadTypes": {
+      "defect": "Defect",
+      "doc": "Spec / Doc",
+      "feature": "Feature",
+      "gate_evidence": "Gate Evidence",
+      "risk": "Risk",
+      "task": "Task"
+    },
+    "policies": {
+      "enforceWipLimits": "Enforce WIP Limits",
+      "heading": "Live Governance Policies",
+      "requireSequentialGates": "Require Sequential Gates"
+    },
+    "priorities": {
+      "critical": "Critical",
+      "high": "High",
+      "low": "Low",
+      "medium": "Medium"
+    },
+    "readinessLabel": "Launch Readiness",
+    "readinessValueText": "{percent}% Launch Readiness",
+    "realtimeBadge": "Realtime Sync Active",
+    "scrumStrip": {
+      "cadence": "Sprint Cadence",
+      "committed": "Committed",
+      "completed": "In Orbit",
+      "daysUnit": "days",
+      "pointsUnit": "pts"
+    },
+    "stageMeta": {
+      "dependencyHold": "Phase Gate Hold",
+      "emptyStage": "No payloads staged in this lane.",
+      "modeIterative": "Iterative Lane",
+      "modePhaseGate": "Stage-Gate",
+      "unlimited": "No Cap",
+      "wipLabel": "WIP"
+    },
+    "statuses": {
+      "go": "Nominal · Go",
+      "hold": "Caution · Hold",
+      "scrub": "Critical · Scrub"
+    },
+    "toolbar": {
+      "allPriorities": "All Priorities",
+      "allTypes": "All Types",
+      "clearFilters": "Clear filters",
+      "newPayloadButton": "New Payload",
+      "onlyBlocked": "Blocked only",
+      "priorityLabel": "Priority",
+      "resetBaseline": "Reset Baseline",
+      "searchLabel": "Search payloads",
+      "searchPlaceholder": "Filter by code, title, callsign, or REQ/ADR...",
+      "showingCount": "Showing {visible} of {total} payloads",
+      "typeLabel": "Type"
+    },
+    "waterfallStrip": {
+      "phasesBlocked": "Gate / Dependency Holds",
+      "phasesCleared": "Cleared Phases",
+      "phasesTotal": "Total Phases"
+    },
+    "webhooksPanel": {
+      "activateButton": "Activate",
+      "activeBadge": "Active",
+      "addButton": "Add Webhook",
+      "addHeading": "Register Launch Gate Notification Webhook",
+      "cancel": "Cancel",
+      "deleteButton": "Delete webhook",
+      "deliveriesEmpty": "No Launch Gate webhook notifications dispatched yet.",
+      "deliveriesHeading": "Recent Gate Status Notifications",
+      "deliveryStatuses": {
+        "delivered": "Delivered",
+        "failed": "Failed",
+        "recorded": "Recorded",
+        "skipped_ssrf": "Blocked (SSRF)"
+      },
+      "empty": "No external notification webhooks configured yet.",
+      "errors": {
+        "httpsRequired": "Webhook endpoint must use HTTPS.",
+        "invalidWebhookUrl": "Enter a valid HTTPS webhook URL.",
+        "privateNetworkBlocked": "Private, loopback, or local network targets are blocked for SSRF protection.",
+        "subscribedStatusesRequired": "Select at least one gate status trigger.",
+        "webhookLabelLength": "Webhook label must be between 2 and 80 characters."
+      },
+      "heading": "Launch Gate Webhooks & Notifications",
+      "labelInput": "Webhook Label",
+      "labelPlaceholder": "e.g., Security Release Alerts",
+      "pauseButton": "Pause",
+      "pausedBadge": "Paused",
+      "secretSignedBadge": "HMAC-SHA256 Signed",
+      "statusTriggersLabel": "Notify on Gate Status",
+      "subheading": "Signed HTTPS notifications and append-only delivery log whenever a Launch Gate cycles Go, Hold, or Scrub.",
+      "submit": "Save Webhook",
+      "urlInput": "HTTPS Endpoint URL",
+      "urlPlaceholder": "https://hooks.example.com/gestro-gates"
+    }
+  },
+  "nav": {
+    "auth": "Sign In",
+    "launchpad": "Launchpad",
+    "liveDbBadge": "Live Supabase RLS",
+    "localeLabel": "Language",
+    "missionControl": "Mission Control",
+    "portfolio": "Portfolio",
+    "prototypeBadge": "Local Prototype",
+    "signOut": "Sign Out",
+    "skipToContent": "Skip to main content",
+    "switchToEnglish": "EN",
+    "switchToPortuguese": "PT-BR",
+    "themeToDark": "Orbital Slate",
+    "themeToLight": "Daylight Telemetry",
+    "toggleThemeLabel": "Toggle color theme"
+  },
+  "portfolio": {
+    "createMission": {
+      "cadenceLabel": "Sprint Cadence (7-30 days)",
+      "cancel": "Cancel",
+      "enforceWip": "Enforce WIP Limits",
+      "errors": {
+        "cadenceRange": "Sprint cadence must be an integer between 7 and 30 days.",
+        "subtitleLength": "Mission brief must be 240 characters or fewer.",
+        "titleLength": "Mission title must be between 3 and 100 characters."
+      },
+      "heading": "Commission New Space Mission",
+      "lensLabel": "Primary Methodology Lens",
+      "requireGates": "Require Sequential Stage Gates",
+      "submit": "Commission Mission",
+      "subtitleLabel": "Mission Brief",
+      "subtitlePlaceholder": "Describe scope, governance model, and target outcome...",
+      "titleLabel": "Mission Title",
+      "titlePlaceholder": "e.g., Orbital Telemetry Pipeline v0.2"
+    },
+    "eyebrow": "BC-02 Spaceport Portfolio • Multi-Mission Command",
+    "gatesLabel": "Mandatory Gates",
+    "kpis": {
+      "avgReadiness": "Average Readiness",
+      "nominalMissions": "Nominal Go Missions",
+      "overAllocatedCrew": "Over-Allocated Crew",
+      "totalMissions": "Active Missions"
+    },
+    "newMissionButton": "New Mission",
+    "openMissionControl": "Open in Mission Control",
+    "payloadsLabel": "Payloads in Orbit",
+    "resetSpaceport": "Reset Spaceport",
+    "subtitle": "Govern Scrum, Kanban, Waterfall, and Hybrid missions from a single orbital Spaceport while balancing crew capacity in real time.",
+    "title": "Spaceport Mission Portfolio"
+  },
+  "sampleMission": {
+    "gates": {
+      "devTypesLint": "TypeScript, ESLint & Next.js 16 Build Nominal",
+      "docsI18nParity": "en-US / pt-BR Dictionary Parity Verified",
+      "docsIeeeSync": "IEEE Specs & Traceability Matrix Synchronized",
+      "qaA11yContrast": "WCAG 2.2 AA Keyboard & Contrast Sign-Off",
+      "qaDomainCoverage": "Domain Engine Unit Tests Passing (100%)",
+      "secRlsPolicies": "Supabase RLS & OWASP ASVS v5.0.0 Review"
+    },
+    "payloads": {
+      "pay101Summary": "Define Spaceport, Mission, FlightStage, and LaunchGate invariants with zero framework lock-in.",
+      "pay101Title": "Establish Methodology-Agnostic DDD Core",
+      "pay102Summary": "Implement src/proxy.ts locale negotiation and static-shell caching for en-US and pt-BR.",
+      "pay102Title": "Configure Next.js 16 Proxy & Dual-Locale Routing",
+      "pay103Summary": "Audit spaceport_id row-level security predicates and append-only audit_events trail.",
+      "pay103Title": "Verify Multi-Tenant Supabase RLS Policies",
+      "pay104Summary": "Confirm Orbital Slate and Daylight Telemetry palettes pass contrast and meter ARIA checks.",
+      "pay104Title": "Validate WCAG 2.2 AA Contrast & Keyboard Focus",
+      "pay105Summary": "Enable instant switching across Kanban, Scrum, Waterfall, and Hybrid views.",
+      "pay105Title": "Build Live Methodology Lens Projection Engine",
+      "pay106Summary": "Ensure Caution telemetry triggers cleanly when active payloads reach stage WIP cap.",
+      "pay106Title": "Resolve WIP Alert Threshold Edge Case",
+      "pay107Summary": "Align SRS, SAD, ADRs, and QA strategy traceability identifiers in docs/README.md.",
+      "pay107Title": "Sync IEEE Bibliographic References & Matrix",
+      "pay108Summary": "Wrap runtime session DAL calls in Suspense boundaries to keep static shell instant.",
+      "pay108Title": "Mitigate Cold-Start Telemetry Latency Risk"
+    },
+    "sprints": {
+      "backlog": "Mission Backlog",
+      "deployed": "Orbital Release",
+      "orbitOne": "Sprint Orbit 01",
+      "verification": "Phase Gate Verification"
+    },
+    "stages": {
+      "ascent": "Ascent QA Gate",
+      "ignition": "Ignition & Build",
+      "orbit": "In Orbit",
+      "preflight": "Pre-Flight Prep"
+    },
+    "subtitle": "Unifying Agile, Traditional, and Hybrid software lifecycle governance on a single orbital launchpad.",
+    "title": "Gestrô Mission Control v0.1"
+  },
+  "sampleMissions": {
+    "gsl02": {
+      "pay201Summary": "Establish low-latency telemetry stream and RLS-scoped broadcast channels.",
+      "pay201Title": "Launch Realtime Telemetry Event Bus",
+      "pay202Summary": "Expose deterministic Go/Hold/Scrub health endpoints for portfolio rollups.",
+      "pay202Title": "Publish Mission Health Aggregator",
+      "pay203Summary": "Render animated SVG orbital readiness meters with WCAG 2.2 AA ARIA semantics.",
+      "pay203Title": "Ship Orbital Readiness Gauge Primitives",
+      "pay204Summary": "Document telemetry schema contracts and latency SLAs in en-US IEEE specs.",
+      "pay204Title": "Author Telemetry Architecture Spec",
+      "subtitle": "Scrum-driven orbital telemetry pipeline delivering real-time mission health signals.",
+      "title": "Telemetry & Realtime API Orbit"
+    },
+    "gsl03": {
+      "pay301Summary": "Execute OWASP ASVS v5.0.0 session, CSP, and multi-tenant isolation verification.",
+      "pay301Title": "Complete OWASP ASVS v5.0.0 Security Audit",
+      "pay302Summary": "Validate keyboard tablist navigation and >= 4.5:1 contrast across both themes.",
+      "pay302Title": "Certify WCAG 2.2 AA Accessibility Sign-Off",
+      "pay303Summary": "Verify 100% traceability coverage from REQ-* to TST-* in docs/README.md.",
+      "pay303Title": "Finalize ISO/IEC 25010 Traceability Audit",
+      "pay304Summary": "Configure automated production promotion checklist and rollback runbook.",
+      "pay304Title": "Approve Stage-Gate Release Runbook",
+      "subtitle": "Waterfall stage-gate governance stream certifying security, accessibility, and IEEE traceability.",
+      "title": "ISO/IEC 25010 & ASVS v5.0.0 Certification"
+    }
+  }
+}
