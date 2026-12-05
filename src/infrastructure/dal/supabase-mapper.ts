@@ -1,4 +1,5 @@
 import type {
+  ArtifactType,
   AuditAction,
   AuditEvent,
   CrewMember,
@@ -12,6 +13,7 @@ import type {
   MethodologyLens,
   MethodologyProfile,
   Mission,
+  MissionArtifact,
   MissionStatus,
   PayloadItem,
   PayloadPriority,
@@ -31,6 +33,7 @@ type AuditRow = Database["public"]["Tables"]["audit_events"]["Row"];
 type WebhookRow = Database["public"]["Tables"]["gate_webhooks"]["Row"];
 type WebhookDeliveryRow =
   Database["public"]["Tables"]["gate_webhook_deliveries"]["Row"];
+type ArtifactRow = Database["public"]["Tables"]["mission_artifacts"]["Row"];
 
 const STAGE_LABEL_KEYS: Record<string, { labelKey: string; sprintNameKey: string }> = {
   preflight: { labelKey: "stages.preflight", sprintNameKey: "sprints.backlog" },
@@ -122,6 +125,8 @@ export function mapGateRow(row: GateRow): LaunchGate {
     titleKey: row.title,
     isMandatory: row.is_mandatory,
     status: row.gate_status as GateStatus,
+    overrideReason: row.override_reason,
+    overriddenAtIso: row.overridden_at,
   };
 }
 
@@ -212,6 +217,21 @@ export function mapWebhookDeliveryRows(
     deliveryStatus: row.delivery_status as GateWebhookDeliveryStatus,
     httpStatus: row.http_status,
     responseSummary: row.response_summary,
+    createdAtIso: row.created_at,
+  }));
+}
+
+export function mapArtifactRows(
+  rows: readonly ArtifactRow[]
+): readonly MissionArtifact[] {
+  return rows.map((row) => ({
+    id: row.id,
+    missionId: row.mission_id,
+    launchGateId: row.launch_gate_id,
+    artifactType: row.artifact_type as ArtifactType,
+    title: row.title,
+    artifactUrl: row.artifact_url,
+    traceabilityRef: row.traceability_ref,
     createdAtIso: row.created_at,
   }));
 }

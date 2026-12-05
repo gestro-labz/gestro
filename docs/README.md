@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Document ID** | `DOC-000` |
 | **Version** | `1.0.0` |
-| **Status** | Phase 4 Complete (Crew Roster CRUD, HMAC Webhooks, Playwright E2E CI & Vercel Production Deploy) |
+| **Status** | Phase 5 Complete (Git Governance, Artifacts Vault, Gate Overrides, Verified Milestones & Prod) |
 | **Organization** | Gestrô Labz |
 | **Project Slogan** | *"Gestão inteligente, projetos que decolam!"* (*"Smart management, projects that take off!"*) |
 | **Standards Alignment** | ISO/IEC/IEEE 12207:2026 [1], ISO/IEC/IEEE 29148:2018 [2], ISO/IEC/IEEE 42010:2022 [3] |
@@ -52,9 +52,9 @@ Per **ISO/IEC/IEEE 29148:2018** [2] and **ISO/IEC/IEEE 29119-1:2022** [6], every
 | `REQ-F-001`..`REQ-F-004` | Supabase Auth, Spaceport Multi-Tenancy, RBAC, Audit | `BC-01` | `ADR-0001`, `ADR-0004` | `TST-SEC-001` |
 | `REQ-F-005`..`REQ-F-009` | Spaceport → Program → Mission hierarchy & Methodology-Agnostic Profiles | `BC-02` | `ADR-0003` | `TST-DOM-001`, `TST-DOM-002` |
 | `REQ-F-010`..`REQ-F-014` | `PayloadItem` tracking, CRUD, WIP limits, filtering, Dependencies | `BC-03` | `ADR-0003` | `TST-DOM-002`, `TST-APP-001`, `TST-E2E-002` |
-| `REQ-F-015`..`REQ-F-018`, `REQ-F-031` | `LaunchGate` Go/No-Go Dev–Docs–QA checklists, Audit Log, Traceability & Signed Webhooks | `BC-04` | `ADR-0003`, `ADR-0004` | `TST-DOM-003`, `TST-DOM-006`, `TST-CMP-001`, `TST-E2E-002`, `TST-E2E-003` |
-| `REQ-F-019`..`REQ-F-021`, `REQ-F-032` | Crew Roster CRUD, capacity thresholds (`INV-05`), portfolio rollups | `BC-05` | `ADR-0004` | `TST-DOM-004`, `TST-CMP-002`, `TST-E2E-003` |
-| `REQ-F-022`..`REQ-F-025` | Launch Readiness Score, Telemetry Signals, Intelligent Diagnostics | `BC-06` | `ADR-0003`, `ADR-0005` | `TST-DOM-003`, `TST-DOM-005`, `TST-CMP-001` |
+| `REQ-F-015`..`REQ-F-018`, `REQ-F-031` | `LaunchGate` Go/No-Go Dev–Docs–QA checklists, Audit Log, Overrides, Traceability & Signed Webhooks | `BC-04` | `ADR-0003`, `ADR-0004` | `TST-DOM-003`, `TST-DOM-006`, `TST-DOM-007`, `TST-CMP-001`, `TST-E2E-002`, `TST-E2E-003`, `TST-E2E-004` |
+| `REQ-F-019`..`REQ-F-021`, `REQ-F-032` | Crew Roster CRUD, Artifacts Evidence Vault, capacity thresholds (`INV-05`), portfolio rollups | `BC-05` | `ADR-0004` | `TST-DOM-004`, `TST-DOM-007`, `TST-CMP-002`, `TST-E2E-003`, `TST-E2E-004` |
+| `REQ-F-022`..`REQ-F-025` | Launch Readiness Score, Telemetry Signals, Verified Milestones, Intelligent Diagnostics | `BC-06` | `ADR-0003`, `ADR-0005` | `TST-DOM-003`, `TST-DOM-005`, `TST-DOM-007`, `TST-CMP-001` |
 | `REQ-F-026`..`REQ-F-030` | Next.js 16 `proxy.ts` i18n (`en-US` / `pt-BR`), theme toggle, offline fixtures | Cross-Cutting | `ADR-0001`, `ADR-0002`, `ADR-0005` | `TST-I18N-001`, `TST-E2E-001` |
 | `REQ-NF-001`..`REQ-NF-004` | Domain determinism, Cache Components performance, responsiveness | Cross-Cutting | `ADR-0001`, `ADR-0003` | `TST-DOM-001`, `TST-E2E-001` |
 | `REQ-NF-005`..`REQ-NF-006` | WCAG 2.2 AA contrast, focus, keyboard navigation, reduced motion [7] | Cross-Cutting | `ADR-0005` | `TST-CMP-001`, `TST-A11Y-001` |

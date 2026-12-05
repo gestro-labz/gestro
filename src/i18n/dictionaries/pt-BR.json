@@ -60,12 +60,50 @@
     "title": "Comande cada missão de software do blueprint à órbita."
   },
   "missionControl": {
+    "artifactsPanel": {
+      "addButton": "Anexar Artefato",
+      "addHeading": "Anexar Artefato de Evidência da Missão",
+      "cancel": "Cancelar",
+      "deleteButton": "Remover artefato",
+      "empty": "Nenhum artefato anexado a esta missão ainda.",
+      "errors": {
+        "httpsRequired": "A URL do artefato deve usar HTTPS.",
+        "invalidWebhookUrl": "Informe uma URL HTTPS válida para o artefato.",
+        "privateNetworkBlocked": "Alvos privados, loopback ou locais são bloqueados por proteção SSRF.",
+        "titleLength": "O título do artefato deve ter entre 3 e 120 caracteres.",
+        "traceabilityFormat": "A ref deve seguir o padrão REQ-*, ADR-*, BC-* ou TST-*."
+      },
+      "gateLabel": "Portão Vinculado (Opcional)",
+      "heading": "Cofre de Artefatos e Evidências da Missão",
+      "noGateOption": "Toda a Missão (sem portão específico)",
+      "openLink": "Abrir Documento",
+      "subheading": "Anexe especificações HTTPS verificáveis, ADRs, relatórios de QA e runbooks de release.",
+      "submit": "Salvar Artefato",
+      "titleLabel": "Título do Artefato",
+      "titlePlaceholder": "ex.: Revisão de Arquitetura e Segurança v1.2",
+      "traceabilityLabel": "Ref de Rastreabilidade (Opcional)",
+      "traceabilityPlaceholder": "ex.: ADR-0004",
+      "typeLabel": "Tipo de Artefato",
+      "types": {
+        "adr": "ADR",
+        "diagram": "Diagrama de Arquitetura",
+        "evidence": "Evidência de Portão",
+        "qa_report": "Relatório QA / Segurança",
+        "runbook": "Runbook Operacional",
+        "spec": "Especificação"
+      },
+      "urlLabel": "URL HTTPS do Artefato",
+      "urlPlaceholder": "https://docs.example.com/arquitetura"
+    },
     "auditPanel": {
       "actions": {
+        "artifact_attached": "Artefato Anexado",
+        "artifact_removed": "Artefato Removido",
         "crew_added": "Tripulante Adicionado",
         "crew_removed": "Tripulante Removido",
         "crew_updated": "Tripulante Atualizado",
         "gate_created": "Portão Criado",
+        "gate_overridden": "Portão em Override",
         "gate_toggled": "Portão Alternado",
         "gate_webhook_dispatched": "Webhook Notificado",
         "lens_switched": "Lente Alternada",
@@ -200,6 +238,18 @@
       "titleLabel": "Título"
     },
     "eyebrow": "Bancada de Controle de Missão",
+    "gateOverride": {
+      "badge": "Override Autorizado",
+      "button": "Override Justificado",
+      "cancel": "Cancelar",
+      "errors": {
+        "overrideReasonLength": "A justificativa do override deve ter entre 10 e 240 caracteres."
+      },
+      "heading": "Autorizar Override de Portão",
+      "reasonLabel": "Justificativa",
+      "reasonPlaceholder": "Documente os controles compensatórios e a justificativa de aceite...",
+      "submit": "Confirmar Override (Go)"
+    },
     "gatesPanel": {
       "advisory": "Consultivo",
       "categories": {
@@ -240,6 +290,34 @@
     "lensHeading": "Lente de Apresentação Metodológica",
     "liveBanner": "Motor Supabase Ativo: Sessão autenticada sincronizada com PostgreSQL Row-Level Security.",
     "loadingTelemetry": "Sincronizando telemetria do Spaceport...",
+    "milestonesPanel": {
+      "achieved": "Certificado",
+      "codes": {
+        "crew_balanced": {
+          "description": "Nenhum tripulante acima de 100% de capacidade.",
+          "title": "Capacidade Equilibrada"
+        },
+        "evidence_vault": {
+          "description": "Pelo menos 2 artefatos verificáveis anexados ao cofre.",
+          "title": "Cofre de Evidências Pronto"
+        },
+        "gates_certified": {
+          "description": "100% dos portões obrigatórios verificados como Go.",
+          "title": "Dev-Docs-QA Certificado"
+        },
+        "orbital_liftoff": {
+          "description": "100% de Prontidão de Lançamento com status Nominal Go.",
+          "title": "Decolagem Orbital Certificada"
+        },
+        "zero_blockers": {
+          "description": "Zero bloqueios ativos obstruindo os estágios de voo.",
+          "title": "Corredor Livre de Bloqueios"
+        }
+      },
+      "heading": "Marcos Verificados de Engenharia",
+      "pending": "Em Progresso",
+      "subheading": "Reconhecimento factual derivado diretamente da telemetria verificada e dos portões (REQ-F-024)."
+    },
     "missionLabel": "Missão Ativa",
     "missionSelectorLabel": "Alternar Missão Ativa",
     "modeBanner": "Motor de Protótipo: Executando sobre fixtures determinísticas de domínio da Fase 0 (pronto para vínculo com Supabase RLS).",

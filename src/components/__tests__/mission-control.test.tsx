@@ -287,4 +287,69 @@ describe("MissionControlWorkbench (TST-CMP-001)", () => {
     );
     expect(screen.queryByRole("heading", { name: "Telemetry-09" })).toBeNull();
   });
+
+  it("supports Launch Gate Override with justification, Mission Artifacts Vault, and Milestones", async () => {
+    const missions = createSpaceportMissions();
+    render(<MissionControlWorkbench initialMissions={missions} dict={enUS} />);
+
+    expect(
+      screen.getByText(enUS.missionControl.milestonesPanel.heading)
+    ).toBeInTheDocument();
+
+    // Override a pending LaunchGate with reason
+    fireEvent.click(
+      screen.getAllByRole("button", {
+        name: enUS.missionControl.gateOverride.button,
+      })[0]!
+    );
+    fireEvent.change(
+      screen.getByLabelText(enUS.missionControl.gateOverride.reasonLabel),
+      {
+        target: {
+          value:
+            "Contrast verified manually; automated axe run scheduled post-release.",
+        },
+      }
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: enUS.missionControl.gateOverride.submit,
+      })
+    );
+    expect(
+      (await screen.findAllByText(/Contrast verified manually/i)).length
+    ).toBeGreaterThanOrEqual(1);
+
+    // Attach and remove a Mission Artifact
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: enUS.missionControl.artifactsPanel.addButton,
+      })
+    );
+    fireEvent.change(
+      screen.getByLabelText(enUS.missionControl.artifactsPanel.titleLabel),
+      { target: { value: "WCAG 2.2 AA Sign-Off PDF" } }
+    );
+    fireEvent.change(
+      screen.getByLabelText(enUS.missionControl.artifactsPanel.urlLabel),
+      { target: { value: "https://docs.example.com/wcag-signoff" } }
+    );
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: enUS.missionControl.artifactsPanel.submit,
+      })
+    );
+    expect(
+      await screen.findByRole("heading", { name: "WCAG 2.2 AA Sign-Off PDF" })
+    ).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: `${enUS.missionControl.artifactsPanel.deleteButton}: WCAG 2.2 AA Sign-Off PDF`,
+      })
+    );
+    expect(
+      screen.queryByRole("heading", { name: "WCAG 2.2 AA Sign-Off PDF" })
+    ).toBeNull();
+  });
 });

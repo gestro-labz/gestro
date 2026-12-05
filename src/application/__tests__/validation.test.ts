@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   CreateCrewMemberInputSchema,
   CreateGateWebhookInputSchema,
+  CreateMissionArtifactInputSchema,
   CreateMissionInputSchema,
   CreatePayloadInputSchema,
   MethodologyProfilePatchSchema,
+  OverrideLaunchGateInputSchema,
   parseTraceabilityRefs,
   UpdateCrewMemberInputSchema,
 } from "../validation/mission-schemas";
@@ -122,6 +124,48 @@ describe("Application Validation Schemas (TST-APP-001)", () => {
     expect(ssrfBlocked.success).toBe(false);
     if (!ssrfBlocked.success) {
       expect(ssrfBlocked.error.issues[0]?.message).toBe("privateNetworkBlocked");
+    }
+  });
+
+  it("validates Gate Override reason and Mission Artifact SSRF + traceability schemas", () => {
+    expect(
+      OverrideLaunchGateInputSchema.safeParse({
+        reason: "Compensating security control approved by FlightDir-01.",
+      }).success
+    ).toBe(true);
+
+    const shortOverride = OverrideLaunchGateInputSchema.safeParse({
+      reason: "urgent",
+    });
+    expect(shortOverride.success).toBe(false);
+    if (!shortOverride.success) {
+      expect(shortOverride.error.issues[0]?.message).toBe(
+        "overrideReasonLength"
+      );
+    }
+
+    expect(
+      CreateMissionArtifactInputSchema.safeParse({
+        title: "SAD Component Blueprint",
+        artifactType: "diagram",
+        artifactUrl: "https://docs.example.com/sad",
+        launchGateId: null,
+        traceabilityRef: "ADR-0003",
+      }).success
+    ).toBe(true);
+
+    const badArtifact = CreateMissionArtifactInputSchema.safeParse({
+      title: "Private Leak",
+      artifactType: "spec",
+      artifactUrl: "https://10.0.0.1/secret",
+      launchGateId: null,
+      traceabilityRef: "BAD-REF",
+    });
+    expect(badArtifact.success).toBe(false);
+    if (!badArtifact.success) {
+      const codes = badArtifact.error.issues.map((i) => i.message);
+      expect(codes).toContain("privateNetworkBlocked");
+      expect(codes).toContain("traceabilityFormat");
     }
   });
 });

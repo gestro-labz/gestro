@@ -251,4 +251,17 @@ BEGIN
   INSERT INTO public.launch_gates (spaceport_id, mission_id, stage_id, category, title, is_mandatory, gate_status)
   SELECT v_sp_b, v_mb, v_mb_s1, 'security', 'sampleMission.gates.secRlsPolicies', true, 'hold'
   WHERE NOT EXISTS (SELECT 1 FROM public.launch_gates WHERE mission_id = v_mb AND title = 'sampleMission.gates.secRlsPolicies');
+
+  -- 8. Baseline Mission Artifacts for GSL-01
+  INSERT INTO public.mission_artifacts (spaceport_id, mission_id, artifact_type, title, artifact_url, traceability_ref, created_by)
+  SELECT v_sp_a, v_m1, 'spec', 'SRS v1.0 Baseline Specification', 'https://docs.gestro.example.com/srs-v1', 'REQ-F-001', v_user_a
+  WHERE NOT EXISTS (
+    SELECT 1 FROM public.mission_artifacts WHERE mission_id = v_m1 AND title = 'SRS v1.0 Baseline Specification'
+  );
+
+  INSERT INTO public.mission_artifacts (spaceport_id, mission_id, artifact_type, title, artifact_url, traceability_ref, created_by)
+  SELECT v_sp_a, v_m1, 'qa_report', 'OWASP ASVS v5.0.0 Security Audit Report', 'https://docs.gestro.example.com/asvs-audit', 'TST-SEC-001', v_user_a
+  WHERE NOT EXISTS (
+    SELECT 1 FROM public.mission_artifacts WHERE mission_id = v_m1 AND title = 'OWASP ASVS v5.0.0 Security Audit Report'
+  );
 END $$;

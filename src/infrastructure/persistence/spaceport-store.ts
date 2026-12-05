@@ -7,18 +7,25 @@ import {
   removeCrewMember,
   updateCrewMember,
 } from "@/domain/crew";
+import {
+  addMissionArtifact,
+  DEFAULT_PROTOTYPE_ARTIFACTS,
+  removeMissionArtifact,
+} from "@/domain/milestones";
 import { createAuditEvent, createMission } from "@/domain/operations";
 import type {
   AuditAction,
   AuditEvent,
   CreateCrewMemberInput,
   CreateGateWebhookInput,
+  CreateMissionArtifactInput,
   CreateMissionInput,
   CrewMember,
   GateStatus,
   GateWebhook,
   GateWebhookDelivery,
   Mission,
+  MissionArtifact,
   UpdateCrewMemberInput,
 } from "@/domain/types";
 import {
@@ -36,6 +43,7 @@ export interface SpaceportState {
   crew: readonly CrewMember[];
   webhooks: readonly GateWebhook[];
   webhookDeliveries: readonly GateWebhookDelivery[];
+  artifacts: readonly MissionArtifact[];
 }
 
 export const SPACEPORT_STORAGE_KEY = "gestro-spaceport-v1";
@@ -56,6 +64,7 @@ function getDefaultState(initialMissions: readonly Mission[]): SpaceportState {
     crew: DEFAULT_SPACEPORT_CREW,
     webhooks: [],
     webhookDeliveries: [],
+    artifacts: DEFAULT_PROTOTYPE_ARTIFACTS,
   };
   defaultStateCache.set(initialMissions, fallback);
   return fallback;
@@ -94,6 +103,9 @@ function readClientSnapshot(initialMissions: readonly Mission[]): SpaceportState
         webhookDeliveries: Array.isArray(parsed.webhookDeliveries)
           ? parsed.webhookDeliveries
           : [],
+        artifacts: Array.isArray(parsed.artifacts)
+          ? parsed.artifacts
+          : DEFAULT_PROTOTYPE_ARTIFACTS,
       };
       lastRawSnapshot = raw;
       lastParsedSnapshot = normalized;
@@ -431,6 +443,61 @@ export function useSpaceportStore(initialMissions: readonly Mission[]) {
     [initialMissions]
   );
 
+  const addArtifact = useCallback(
+    (missionId: string, missionCode: string, input: CreateMissionArtifactInput) => {
+      const current = readClientSnapshot(initialMissions);
+      const nowIso = new Date().toISOString();
+      const { artifacts, created } = addMissionArtifact(
+        current.artifacts,
+        missionId,
+        input,
+        {
+          id: `art-${Date.now()}`,
+          createdAtIso: nowIso,
+        }
+      );
+
+      const auditEvent = createAuditEvent({
+        id: `evt-${Date.now()}-${missionCode}`,
+        timestampIso: nowIso,
+        actorCallsign: "FlightDir-01",
+        action: "artifact_attached",
+        entityCode: missionCode,
+        detail: `${created.artifactType.toUpperCase()}: ${created.title}`,
+      });
+
+      writeClientState({
+        ...current,
+        artifacts,
+        auditEvents: [auditEvent, ...current.auditEvents.slice(0, 29)],
+      });
+      return created;
+    },
+    [initialMissions]
+  );
+
+  const removeArtifact = useCallback(
+    (artifactId: string, missionCode: string, title: string) => {
+      const current = readClientSnapshot(initialMissions);
+      const artifacts = removeMissionArtifact(current.artifacts, artifactId);
+      const auditEvent = createAuditEvent({
+        id: `evt-${Date.now()}-${missionCode}`,
+        timestampIso: new Date().toISOString(),
+        actorCallsign: "FlightDir-01",
+        action: "artifact_removed",
+        entityCode: missionCode,
+        detail: title,
+      });
+
+      writeClientState({
+        ...current,
+        artifacts,
+        auditEvents: [auditEvent, ...current.auditEvents.slice(0, 29)],
+      });
+    },
+    [initialMissions]
+  );
+
   const resetSpaceport = useCallback(() => {
     clearSpaceportStorageCache();
     window.dispatchEvent(new Event(STORE_CHANGE_EVENT));
@@ -447,6 +514,7 @@ export function useSpaceportStore(initialMissions: readonly Mission[]) {
     crew: state.crew,
     webhooks: state.webhooks,
     webhookDeliveries: state.webhookDeliveries,
+    artifacts: state.artifacts,
     selectMission,
     updateMission,
     addMission,
@@ -457,6 +525,8 @@ export function useSpaceportStore(initialMissions: readonly Mission[]) {
     toggleWebhook,
     removeWebhook,
     recordGateNotifications,
+    addArtifact,
+    removeArtifact,
     resetSpaceport,
   };
 }

@@ -5,12 +5,14 @@
   "scripts": {
     "build": "next build",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "commit": "cz",
     "db:push:prod": "supabase db push",
     "db:reset": "supabase db reset",
     "db:types:local": "supabase gen types typescript --local > src/infrastructure/supabase/database.types.ts",
     "db:types:remote": "supabase gen types typescript --linked > src/infrastructure/supabase/database.types.ts",
     "dev": "next dev",
     "lint": "eslint",
+    "prepare": "husky",
     "start": "next start",
     "test": "vitest run src",
     "test:coverage": "vitest run src --coverage",
@@ -19,6 +21,19 @@
     "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit",
     "verify": "pnpm typecheck && pnpm lint && pnpm check:i18n && pnpm test && pnpm build"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mjs}": [
+      "eslint --max-warnings=0"
+    ],
+    "src/i18n/dictionaries/*.json": [
+      "node scripts/check-i18n.mjs"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.10.3",

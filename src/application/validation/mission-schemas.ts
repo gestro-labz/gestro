@@ -60,6 +60,55 @@ export const CreateMissionInputSchema = z.object({
 
 export const GateCategorySchema = z.enum(["dev", "docs", "qa", "security"]);
 
+export const ArtifactTypeSchema = z.enum([
+  "spec",
+  "adr",
+  "diagram",
+  "qa_report",
+  "runbook",
+  "evidence",
+]);
+
+export const OverrideLaunchGateInputSchema = z.object({
+  reason: z
+    .string()
+    .trim()
+    .min(10, "overrideReasonLength")
+    .max(240, "overrideReasonLength"),
+});
+
+export const CreateMissionArtifactInputSchema = z.object({
+  title: z.string().trim().min(3, "titleLength").max(120, "titleLength"),
+  artifactType: ArtifactTypeSchema,
+  artifactUrl: z
+    .string()
+    .trim()
+    .min(1, "invalidWebhookUrl")
+    .superRefine((val, ctx) => {
+      const check = validateWebhookUrl(val);
+      if (!check.valid) {
+        const message =
+          check.reason === "https_required"
+            ? "httpsRequired"
+            : check.reason === "private_network_blocked"
+              ? "privateNetworkBlocked"
+              : "invalidWebhookUrl";
+        ctx.addIssue({
+          code: "custom",
+          message,
+        });
+      }
+    }),
+  launchGateId: z.string().nullable(),
+  traceabilityRef: z
+    .string()
+    .trim()
+    .refine(
+      (val) => val.length === 0 || TRACEABILITY_REF_REGEX.test(val),
+      "traceabilityFormat"
+    ),
+});
+
 export const GateStatusSchema = z.enum(["go", "hold", "scrub"]);
 
 export const SpaceportRoleSchema = z.enum([

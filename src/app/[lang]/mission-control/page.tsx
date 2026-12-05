@@ -48,6 +48,7 @@ async function DynamicMissionLoader({
       initialAuditEvents={snapshot.auditEvents}
       initialWebhooks={snapshot.webhooks}
       initialWebhookDeliveries={snapshot.webhookDeliveries}
+      initialArtifacts={snapshot.artifacts}
       initialSelectedMissionId={resolvedSearch.mission}
     />
   );

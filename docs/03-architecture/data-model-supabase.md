@@ -145,7 +145,8 @@ Every table carries a denormalized `spaceport_id` foreign key so RLS policies ev
 | `public.missions` | Active member of `spaceport_id` | `commander`, `flight_director`, `architect` | `commander`, `flight_director`, `architect` | `commander` |
 | `public.flight_stages` | Active member of `spaceport_id` | `commander`, `flight_director`, `architect` | `commander`, `flight_director`, `architect` | `commander`, `flight_director` |
 | `public.payload_items` | Active member of `spaceport_id` | Any non-`observer` member | Any non-`observer` member | `commander`, `flight_director`, or creator |
-| `public.launch_gates` | Active member of `spaceport_id` | `commander`, `flight_director`, `architect`, `qa_officer` | `commander`, `flight_director`, `qa_officer` | `commander`, `flight_director` |
+| `public.launch_gates` | Active member of `spaceport_id` | `commander`, `flight_director`, `architect`, `qa_officer` | `commander`, `flight_director`, `qa_officer` (incl. `override_reason`/`overridden_by`) | `commander`, `flight_director` |
+| `public.mission_artifacts` | Active member of `spaceport_id` | `commander`, `flight_director`, `architect`, `crew`, `qa_officer` | **Immutable metadata** | `commander`, `flight_director`, `architect`, or creator |
 | `public.audit_events` | Active member of `spaceport_id` | Server/Trigger or authenticated member action | **Forbidden (Append-only)** | **Forbidden (Append-only)** |
 
 Helper predicate and bootstrap functions (defined with `SECURITY DEFINER` and pinned `search_path = public`):
@@ -164,7 +165,7 @@ Helper predicate and bootstrap functions (defined with `SECURITY DEFINER` and pi
    - `idx_payload_items_stage_priority` on `public.payload_items (stage_id, priority)`
    - `idx_launch_gates_mission_status` on `public.launch_gates (mission_id, gate_status)`
 2. **Migration, Environment Split & Type-Sync Workflow:**
-   - All DDL changes are tracked sequentially in `supabase/migrations/*.sql` (`0001_initial_core_schema.sql`, `0002_crew_stages_and_bootstrap.sql`, `0003_enable_realtime_publication.sql`, `0004_advisor_security_performance_hardening.sql`, `0005_crew_roster_and_gate_webhooks.sql`).
+   - All DDL changes are tracked sequentially in `supabase/migrations/*.sql` (`0001_initial_core_schema.sql`, `0002_crew_stages_and_bootstrap.sql`, `0003_enable_realtime_publication.sql`, `0004_advisor_security_performance_hardening.sql`, `0005_crew_roster_and_gate_webhooks.sql`, `0006_mission_artifacts_and_gate_overrides.sql`).
    - **Development & Testing (Local Stack):** Run `pnpm db:reset` (applies migrations and `supabase/seed.sql` with isolated test tenants) and `pnpm db:types:local`, pointing `.env.local` to `http://127.0.0.1:54321`.
    - **Production (Remote Supabase):** Link the remote project (`pnpm supabase link --project-ref <REMOTE_PROJECT_REF>`), apply migrations with `pnpm db:push:prod`, regenerate remote types via `pnpm db:types:remote`, and verify Supabase security/performance advisors (`get_advisors`).
 

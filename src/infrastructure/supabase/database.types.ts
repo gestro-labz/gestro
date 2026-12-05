@@ -135,14 +135,14 @@ isOneToOne: false
                   ]
                 },"launch_gates": {
                   Row: {
-                    "category": string,"created_at": string,"gate_status": string,"id": string,"is_mandatory": boolean,"mission_id": string,"spaceport_id": string,"stage_id": string | null,"title": string,"verified_at": string | null,"verified_by": string | null
+                    "category": string,"created_at": string,"gate_status": string,"id": string,"is_mandatory": boolean,"mission_id": string,"overridden_at": string | null,"overridden_by": string | null,"override_reason": string | null,"spaceport_id": string,"stage_id": string | null,"title": string,"verified_at": string | null,"verified_by": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "category": string,"created_at"?: string,"gate_status"?: string,"id"?: string,"is_mandatory"?: boolean,"mission_id": string,"spaceport_id": string,"stage_id"?: string | null,"title": string,"verified_at"?: string | null,"verified_by"?: string | null
+                    "category": string,"created_at"?: string,"gate_status"?: string,"id"?: string,"is_mandatory"?: boolean,"mission_id": string,"overridden_at"?: string | null,"overridden_by"?: string | null,"override_reason"?: string | null,"spaceport_id": string,"stage_id"?: string | null,"title": string,"verified_at"?: string | null,"verified_by"?: string | null
                   }
                   Update: {
-                    "category"?: string,"created_at"?: string,"gate_status"?: string,"id"?: string,"is_mandatory"?: boolean,"mission_id"?: string,"spaceport_id"?: string,"stage_id"?: string | null,"title"?: string,"verified_at"?: string | null,"verified_by"?: string | null
+                    "category"?: string,"created_at"?: string,"gate_status"?: string,"id"?: string,"is_mandatory"?: boolean,"mission_id"?: string,"overridden_at"?: string | null,"overridden_by"?: string | null,"override_reason"?: string | null,"spaceport_id"?: string,"stage_id"?: string | null,"title"?: string,"verified_at"?: string | null,"verified_by"?: string | null
                   }
                   Relationships: [
                     {
@@ -162,6 +162,38 @@ isOneToOne: false
       columns: ["stage_id"]
 isOneToOne: false
       referencedRelation: "flight_stages"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"mission_artifacts": {
+                  Row: {
+                    "artifact_type": string,"artifact_url": string,"created_at": string,"created_by": string | null,"id": string,"launch_gate_id": string | null,"mission_id": string,"spaceport_id": string,"title": string,"traceability_ref": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "artifact_type": string,"artifact_url": string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"launch_gate_id"?: string | null,"mission_id": string,"spaceport_id": string,"title": string,"traceability_ref"?: string
+                  }
+                  Update: {
+                    "artifact_type"?: string,"artifact_url"?: string,"created_at"?: string,"created_by"?: string | null,"id"?: string,"launch_gate_id"?: string | null,"mission_id"?: string,"spaceport_id"?: string,"title"?: string,"traceability_ref"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "mission_artifacts_launch_gate_id_fkey"
+      columns: ["launch_gate_id"]
+isOneToOne: false
+      referencedRelation: "launch_gates"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "mission_artifacts_mission_id_fkey"
+      columns: ["mission_id"]
+isOneToOne: false
+      referencedRelation: "missions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "mission_artifacts_spaceport_id_fkey"
+      columns: ["spaceport_id"]
+isOneToOne: false
+      referencedRelation: "spaceports"
       referencedColumns: ["id"]
     }
                   ]

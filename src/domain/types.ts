@@ -47,7 +47,10 @@ export type AuditAction =
   | "webhook_created"
   | "webhook_toggled"
   | "webhook_deleted"
-  | "gate_webhook_dispatched";
+  | "gate_webhook_dispatched"
+  | "gate_overridden"
+  | "artifact_attached"
+  | "artifact_removed";
 
 export type DiagnosticSeverity = "critical" | "warning" | "nominal";
 
@@ -257,6 +260,53 @@ export interface LaunchGate {
   titleKey: string;
   isMandatory: boolean;
   status: GateStatus;
+  overrideReason?: string | null;
+  overriddenAtIso?: string | null;
+}
+
+export type ArtifactType =
+  | "spec"
+  | "adr"
+  | "diagram"
+  | "qa_report"
+  | "runbook"
+  | "evidence";
+
+export interface MissionArtifact {
+  id: string;
+  missionId: string;
+  launchGateId: string | null;
+  artifactType: ArtifactType;
+  title: string;
+  artifactUrl: string;
+  traceabilityRef: string;
+  createdAtIso: string;
+}
+
+export interface CreateMissionArtifactInput {
+  title: string;
+  artifactType: ArtifactType;
+  artifactUrl: string;
+  launchGateId: string | null;
+  traceabilityRef: string;
+}
+
+export interface OverrideLaunchGateInput {
+  reason: string;
+}
+
+export type MilestoneCode =
+  | "zero_blockers"
+  | "gates_certified"
+  | "crew_balanced"
+  | "evidence_vault"
+  | "orbital_liftoff";
+
+export interface MissionMilestone {
+  id: string;
+  code: MilestoneCode;
+  achieved: boolean;
+  metricText: string;
 }
 
 export interface Mission {

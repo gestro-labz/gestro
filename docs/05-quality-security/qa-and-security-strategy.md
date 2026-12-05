@@ -45,6 +45,7 @@ Structured per **ISO/IEC/IEEE 29119-1, 29119-2, and 29119-3** [1]–[3]:
 | `TST-DOM-004` | Domain Unit (`Vitest`) | Crew utilization (`INV-05` over-allocation), multi-mission creation & portfolio rollups | 100% pass |
 | `TST-DOM-005` | Domain Unit (`Vitest`) | Intelligent risk & bottleneck diagnostics (`REQ-F-025`), payload editing & gate creation | `>= 90%` domain coverage (`pnpm test:coverage`) |
 | `TST-DOM-006` | Domain Unit (`Vitest`) | Launch Gate webhook URL SSRF blocking, dispatch eligibility, payload structure & CRUD (`REQ-F-031`) | `>= 90%` domain coverage (`pnpm test:coverage`) |
+| `TST-DOM-007` | Domain Unit (`Vitest`) | Verified Engineering Milestones (`REQ-F-024`), Gate Overrides with justification (`REQ-F-016`) & Artifacts Vault (`REQ-F-021`) | `>= 90%` domain coverage (`pnpm test:coverage`) |
 | `TST-APP-001` | Application Validation (`Vitest`) | Zod schemas (`CreatePayloadInputSchema`, `MethodologyProfilePatchSchema`) & ref parsing | 100% pass |
 | `TST-I18N-001` | Static / Script (`pnpm check:i18n`) | Recursive key-tree parity and non-empty string validation across `en-US` and `pt-BR` | 100% parity; 0 drift |
 | `TST-CMP-001` | Component (`Testing Library`) | `TelemetryBadge`, `ReadinessGauge`, `MissionControlWorkbench`, `CrewCapacityDeck` rendering & ARIA states | 100% pass |
@@ -52,8 +53,9 @@ Structured per **ISO/IEC/IEEE 29119-1, 29119-2, and 29119-3** [1]–[3]:
 | `TST-E2E-001` | E2E (`Playwright`) | `src/proxy.ts` locale redirect (`/` → `/en-US` or `/pt-BR`), runtime language toggle (`en-US` ↔ `pt-BR`), zero hydration/console errors | 100% pass |
 | `TST-E2E-002` | E2E (`Playwright`) | Interactive `/mission-control` lens switching (4 methodologies), payload create/edit, Launch Gate creation & portfolio commissioning | 100% pass |
 | `TST-E2E-003` | E2E (`Playwright`) | Crew Roster CRUD lifecycle and SSRF-blocked/HTTPS Launch Gate Webhook notification log (`REQ-F-031`, `REQ-F-032`) | 100% pass |
+| `TST-E2E-004` | E2E (`Playwright`) | Verified Engineering Milestones strip, Gate Override with justification, and SSRF-validated Mission Artifacts Vault | 100% pass |
 | `TST-A11Y-001` | Browser / Chrome DevTools | WCAG 2.2 AA contrast (`>= 4.5:1`), keyboard tab/arrow navigation, target size (`>= 24x24px`), `prefers-reduced-motion` [8] | 0 critical/serious issues |
-| `TST-SEC-001` | DB & Security Audit (`pnpm test:rls`) | Live Supabase PostgreSQL RLS cross-tenant isolation across missions, crew roster, webhooks, and append-only audit/delivery logs [5] | 0 critical/high findings |
+| `TST-SEC-001` | DB & Security Audit (`pnpm test:rls`) | Live Supabase PostgreSQL RLS cross-tenant isolation across missions, crew roster, webhooks, artifacts, and append-only audit/delivery logs [5] | 0 critical/high findings |
 
 ---
 

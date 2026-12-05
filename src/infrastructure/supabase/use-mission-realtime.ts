@@ -96,6 +96,16 @@ export function useMissionRealtime({
         },
         onSync
       )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "mission_artifacts",
+          filter: `spaceport_id=eq.${spaceportId}`,
+        },
+        onSync
+      )
       .subscribe();
 
     return () => {

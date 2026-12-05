@@ -230,5 +230,42 @@ describe("Supabase PostgreSQL Multi-Tenant RLS (TST-SEC-001)", () => {
       .eq("id", webhookCreate.data!.id)
       .select("id");
     expect(webhookCleanup.error).toBeNull();
+
+    // 8. Mission Artifacts Vault RLS enforcement
+    const artifactCreate = await clientA
+      .from("mission_artifacts")
+      .insert({
+        spaceport_id: SPACEPORT_A_ID,
+        mission_id: MISSION_A_ID,
+        artifact_type: "adr",
+        title: "RLS Verification Artifact",
+        artifact_url: "https://docs.example.com/rls-adr",
+        traceability_ref: "ADR-0004",
+        created_by: signInA.data.user!.id,
+      })
+      .select("id")
+      .single();
+    expect(artifactCreate.error).toBeNull();
+
+    const crossArtifactRead = await clientB
+      .from("mission_artifacts")
+      .select("id")
+      .eq("spaceport_id", SPACEPORT_A_ID);
+    expect(crossArtifactRead.data ?? []).toEqual([]);
+
+    const crossArtifactDelete = await clientB
+      .from("mission_artifacts")
+      .delete()
+      .eq("id", artifactCreate.data!.id)
+      .select("id");
+    expect(crossArtifactDelete.data ?? []).toEqual([]);
+
+    const artifactCleanup = await clientA
+      .from("mission_artifacts")
+      .delete()
+      .eq("id", artifactCreate.data!.id)
+      .select("id");
+    expect(artifactCleanup.error).toBeNull();
+    expect(artifactCleanup.data).toHaveLength(1);
   });
 });

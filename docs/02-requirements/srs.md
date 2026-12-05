@@ -58,7 +58,7 @@ This Software Requirements Specification (SRS) defines the verifiable functional
 | ID | Requirement Statement | Priority | Verification Method |
 | :--- | :--- | :--- | :--- |
 | `REQ-F-015` | Each `FlightStage` and `Mission` shall support configurable `LaunchGate` checklists enforcing **Development**, **Technical Documentation**, and **Quality Assurance** verification criteria [7]. | P0 | Domain / E2E Test |
-| `REQ-F-016` | The system shall compute an automated `Go` / `Hold` / `No-Go` status from mandatory `LaunchGate` items and block stage advancement when mandatory gates are unverified unless an authorized override with justification is recorded. | P0 | Domain Unit Test |
+| `REQ-F-016` | The system shall compute an automated `Go` / `Hold` / `No-Go` status from mandatory `LaunchGate` items and block stage advancement when mandatory gates are unverified unless an authorized override with justification (`10`–`240` chars, audited via `gate_overridden`) is recorded. | P0 | Domain / E2E / DB Test |
 | `REQ-F-017` | The system shall support explicit traceability references (`REQ-*`, `ADR-*`, `TST-*`, PR/commit URLs) attached to `PayloadItem` and `LaunchGate` records [1], [7]. | P1 | Integration Test |
 | `REQ-F-018` | The system shall record an append-only `AuditEvent` whenever mission state, methodology profile, gate sign-off, or member permissions change. | P1 | DB / Integration Test |
 | `REQ-F-031` | The system shall allow Spaceport leads to register SSRF-validated HTTPS **Launch Gate Webhooks**, sign `launch_gate.status_changed` payloads with HMAC-SHA256, and record append-only delivery outcomes (`delivered`, `failed`, `skipped_ssrf`, `recorded`) [3]. | P1 | Domain / E2E / DB Test |
@@ -69,7 +69,7 @@ This Software Requirements Specification (SRS) defines the verifiable functional
 | :--- | :--- | :--- | :--- |
 | `REQ-F-019` | The system shall assign Spaceport members to Missions and `PayloadItem` units with explicit capacity weights and role responsibilities [6]. | P1 | Domain / DB Test |
 | `REQ-F-020` | The system shall track planned vs. allocated effort and budget envelopes per `Mission` and surface over-allocation warnings when crew load exceeds configured capacity thresholds. | P2 | Domain Unit Test |
-| `REQ-F-021` | The system shall attach external or stored artifacts (specifications, architecture diagrams, QA reports) to Missions and Launch Gates. | P2 | Integration Test |
+| `REQ-F-021` | The system shall attach external HTTPS artifacts (`spec`, `adr`, `diagram`, `qa_report`, `runbook`, `evidence`, validated against SSRF and linked to traceability tags and `LaunchGate` items) to Missions in an evidence vault. | P2 | Domain / E2E / DB Test |
 | `REQ-F-032` | The system shall support full Spaceport Crew Roster management (create, update role/capacity, remove unbound roster members) while enforcing case-insensitive callsign uniqueness and preventing removal of linked authenticated accounts. | P1 | Domain / E2E / DB Test |
 
 ### 2.6 BC-06: Telemetry, Gamification & Intelligent Insights

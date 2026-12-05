@@ -121,7 +121,8 @@ export function movePayloadToStage(
 }
 
 /**
- * Immutably cycles a LaunchGate status: hold -> go -> scrub -> hold.
+ * Immutably cycles a LaunchGate status: hold -> go -> scrub -> hold,
+ * clearing any prior override metadata on standard cycle.
  */
 export function toggleLaunchGateStatus(
   mission: Mission,
@@ -130,7 +131,44 @@ export function toggleLaunchGateStatus(
   return {
     ...mission,
     launchGates: mission.launchGates.map((gate) =>
-      gate.id === gateId ? { ...gate, status: GATE_CYCLE[gate.status] } : gate
+      gate.id === gateId
+        ? {
+            ...gate,
+            status: GATE_CYCLE[gate.status],
+            overrideReason: null,
+            overriddenAtIso: null,
+          }
+        : gate
+    ),
+  };
+}
+
+/**
+ * Authorizes an emergency or justified override of a LaunchGate to Go when
+ * allowGateOverrideWithReason is enabled in the mission's MethodologyProfile (REQ-F-016).
+ */
+export function overrideLaunchGateStatus(
+  mission: Mission,
+  gateId: string,
+  reason: string,
+  occurredAtIso: string
+): Mission {
+  const trimmed = reason.trim();
+  if (!mission.methodologyProfile.allowGateOverrideWithReason || trimmed.length < 10) {
+    return mission;
+  }
+
+  return {
+    ...mission,
+    launchGates: mission.launchGates.map((gate) =>
+      gate.id === gateId
+        ? {
+            ...gate,
+            status: "go",
+            overrideReason: trimmed,
+            overriddenAtIso: occurredAtIso,
+          }
+        : gate
     ),
   };
 }

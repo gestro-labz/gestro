@@ -5,15 +5,18 @@ import {
   createSampleMission,
   createSpaceportMissions,
 } from "@/domain/fixtures";
+import { DEFAULT_PROTOTYPE_ARTIFACTS } from "@/domain/milestones";
 import type {
   AuditEvent,
   CrewMember,
   GateWebhook,
   GateWebhookDelivery,
   Mission,
+  MissionArtifact,
 } from "@/domain/types";
 import { createSupabaseServerClient } from "@/infrastructure/supabase/server";
 import {
+  mapArtifactRows,
   mapAuditRows,
   mapCrewRows,
   mapMissionRows,
@@ -30,6 +33,7 @@ export interface SpaceportSnapshot {
   auditEvents: readonly AuditEvent[];
   webhooks: readonly GateWebhook[];
   webhookDeliveries: readonly GateWebhookDelivery[];
+  artifacts: readonly MissionArtifact[];
 }
 
 function createPrototypeSnapshot(): SpaceportSnapshot {
@@ -42,6 +46,7 @@ function createPrototypeSnapshot(): SpaceportSnapshot {
     auditEvents: [],
     webhooks: [],
     webhookDeliveries: [],
+    artifacts: DEFAULT_PROTOTYPE_ARTIFACTS,
   };
 }
 
@@ -77,6 +82,7 @@ export async function getSpaceportSnapshot(): Promise<SpaceportSnapshot> {
       { data: auditData },
       { data: webhooksData },
       { data: webhookDeliveriesData },
+      { data: artifactsData },
     ] = await Promise.all([
       supabase
         .from("missions")
@@ -114,6 +120,10 @@ export async function getSpaceportSnapshot(): Promise<SpaceportSnapshot> {
         .select("*")
         .order("created_at", { ascending: false })
         .limit(20),
+      supabase
+        .from("mission_artifacts")
+        .select("*")
+        .order("created_at", { ascending: false }),
     ]);
 
     if (missionsError || !missionsData || missionsData.length === 0) {
@@ -140,6 +150,7 @@ export async function getSpaceportSnapshot(): Promise<SpaceportSnapshot> {
     const mappedWebhookDeliveries = webhookDeliveriesData
       ? mapWebhookDeliveryRows(webhookDeliveriesData, webhookLabelsById)
       : [];
+    const mappedArtifacts = artifactsData ? mapArtifactRows(artifactsData) : [];
 
     return {
       source: "supabase",
@@ -150,6 +161,7 @@ export async function getSpaceportSnapshot(): Promise<SpaceportSnapshot> {
       auditEvents: mappedAudit,
       webhooks: mappedWebhooks,
       webhookDeliveries: mappedWebhookDeliveries,
+      artifacts: mappedArtifacts,
     };
   } catch {
     return createPrototypeSnapshot();

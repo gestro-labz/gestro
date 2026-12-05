@@ -60,12 +60,50 @@
     "title": "Command every software mission from blueprint to orbit."
   },
   "missionControl": {
+    "artifactsPanel": {
+      "addButton": "Attach Artifact",
+      "addHeading": "Attach Mission Evidence Artifact",
+      "cancel": "Cancel",
+      "deleteButton": "Remove artifact",
+      "empty": "No artifacts attached to this mission yet.",
+      "errors": {
+        "httpsRequired": "Artifact URL must use HTTPS.",
+        "invalidWebhookUrl": "Enter a valid HTTPS artifact URL.",
+        "privateNetworkBlocked": "Private, loopback, or local network targets are blocked for SSRF protection.",
+        "titleLength": "Artifact title must be between 3 and 120 characters.",
+        "traceabilityFormat": "Traceability ref must match REQ-*, ADR-*, BC-*, or TST-*."
+      },
+      "gateLabel": "Linked Launch Gate (Optional)",
+      "heading": "Mission Artifacts & Evidence Vault",
+      "noGateOption": "Mission-wide (no specific gate)",
+      "openLink": "Open HTTPS Spec",
+      "subheading": "Attach verifiable HTTPS architecture specs, ADRs, QA reports, and release runbooks.",
+      "submit": "Save Artifact",
+      "titleLabel": "Artifact Title",
+      "titlePlaceholder": "e.g., Security Architecture Review v1.2",
+      "traceabilityLabel": "Traceability Ref (Optional)",
+      "traceabilityPlaceholder": "e.g., ADR-0004",
+      "typeLabel": "Artifact Type",
+      "types": {
+        "adr": "ADR",
+        "diagram": "Architecture Diagram",
+        "evidence": "Gate Evidence",
+        "qa_report": "QA / Security Report",
+        "runbook": "Operations Runbook",
+        "spec": "Specification"
+      },
+      "urlLabel": "HTTPS Artifact URL",
+      "urlPlaceholder": "https://docs.example.com/architecture"
+    },
     "auditPanel": {
       "actions": {
+        "artifact_attached": "Artifact Attached",
+        "artifact_removed": "Artifact Removed",
         "crew_added": "Crew Added",
         "crew_removed": "Crew Removed",
         "crew_updated": "Crew Updated",
         "gate_created": "Launch Gate Created",
+        "gate_overridden": "Gate Overridden",
         "gate_toggled": "Launch Gate Cycled",
         "gate_webhook_dispatched": "Webhook Notified",
         "lens_switched": "Lens Switched",
@@ -200,6 +238,18 @@
       "titleLabel": "Title"
     },
     "eyebrow": "Mission Control Workbench",
+    "gateOverride": {
+      "badge": "Overridden",
+      "button": "Override with Reason",
+      "cancel": "Cancel",
+      "errors": {
+        "overrideReasonLength": "Override justification must be between 10 and 240 characters."
+      },
+      "heading": "Authorize Launch Gate Override",
+      "reasonLabel": "Justification",
+      "reasonPlaceholder": "Document compensating controls and sign-off rationale...",
+      "submit": "Confirm Override (Go)"
+    },
     "gatesPanel": {
       "advisory": "Advisory",
       "categories": {
@@ -240,6 +290,34 @@
     "lensHeading": "Methodology Presentation Lens",
     "liveBanner": "Live Supabase Engine: Authenticated session synced with PostgreSQL Row-Level Security.",
     "loadingTelemetry": "Synchronizing Spaceport telemetry...",
+    "milestonesPanel": {
+      "achieved": "Certified",
+      "codes": {
+        "crew_balanced": {
+          "description": "Zero crew members exceeding 100% capacity.",
+          "title": "Balanced Crew Envelope"
+        },
+        "evidence_vault": {
+          "description": "At least 2 verifiable artifacts attached to the vault.",
+          "title": "Evidence Vault Ready"
+        },
+        "gates_certified": {
+          "description": "100% of mandatory Launch Gates verified Go.",
+          "title": "Dev-Docs-QA Certified"
+        },
+        "orbital_liftoff": {
+          "description": "100% Launch Readiness with Nominal Go status.",
+          "title": "Orbital Liftoff Certified"
+        },
+        "zero_blockers": {
+          "description": "Zero active blockers obstructing stage flow.",
+          "title": "Zero-Blocker Corridor"
+        }
+      },
+      "heading": "Verified Engineering Milestones",
+      "pending": "In Progress",
+      "subheading": "Factual operational recognition earned directly from verified telemetry and gates (REQ-F-024)."
+    },
     "missionLabel": "Active Mission",
     "missionSelectorLabel": "Switch Active Mission",
     "modeBanner": "Prototype Engine: Running on deterministic Phase 0 domain fixtures (ready for Supabase RLS binding).",

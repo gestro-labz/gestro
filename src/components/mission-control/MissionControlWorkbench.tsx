@@ -33,11 +33,14 @@ import {
   createCrewMemberAction,
   createGateWebhookAction,
   createLaunchGateAction,
+  createMissionArtifactAction,
   createPayloadAction,
   deleteCrewMemberAction,
   deleteGateWebhookAction,
+  deleteMissionArtifactAction,
   deletePayloadAction,
   movePayloadAction,
+  overrideLaunchGateAction,
   toggleGateWebhookAction,
   toggleLaunchGateAction,
   togglePayloadBlockedAction,
@@ -45,13 +48,19 @@ import {
   updateMethodologyProfileAction,
   updatePayloadAction,
 } from "@/app/[lang]/mission-control/actions";
+import { OverrideLaunchGateInputSchema } from "@/application/validation/mission-schemas";
 import { calculateCrewCapacity, DEFAULT_SPACEPORT_CREW } from "@/domain/crew";
 import { diagnoseMissionRisks } from "@/domain/diagnostics";
 import {
   movePayloadToStage,
+  overrideLaunchGateStatus,
   projectMissionByLens,
   toggleLaunchGateStatus,
 } from "@/domain/methodology";
+import {
+  DEFAULT_PROTOTYPE_ARTIFACTS,
+  evaluateMissionMilestones,
+} from "@/domain/milestones";
 import {
   createLaunchGate,
   createPayloadItem,
@@ -66,6 +75,7 @@ import type {
   CreateCrewMemberInput,
   CreateGateWebhookInput,
   CreateLaunchGateInput,
+  CreateMissionArtifactInput,
   CreatePayloadInput,
   CrewMember,
   FlightStage,
@@ -75,6 +85,7 @@ import type {
   GateWebhookDelivery,
   MethodologyLens,
   Mission,
+  MissionArtifact,
   PayloadFilterCriteria,
   PayloadItem,
   PayloadPriority,
@@ -94,7 +105,9 @@ import { CreatePayloadPanel } from "./CreatePayloadPanel";
 import { CrewCapacityDeck } from "./CrewCapacityDeck";
 import { EditPayloadForm } from "./EditPayloadForm";
 import { GateWebhooksPanel } from "./GateWebhooksPanel";
+import { MissionArtifactsPanel } from "./MissionArtifactsPanel";
 import { MissionDiagnosticsPanel } from "./MissionDiagnosticsPanel";
+import { MissionMilestonesStrip } from "./MissionMilestonesStrip";
 
 interface MissionControlWorkbenchProps {
   initialMission?: Mission;
@@ -108,6 +121,7 @@ interface MissionControlWorkbenchProps {
   initialAuditEvents?: readonly AuditEvent[];
   initialWebhooks?: readonly GateWebhook[];
   initialWebhookDeliveries?: readonly GateWebhookDelivery[];
+  initialArtifacts?: readonly MissionArtifact[];
   initialSelectedMissionId?: string;
 }
 
@@ -202,6 +216,7 @@ export function MissionControlWorkbench({
   initialAuditEvents = [],
   initialWebhooks = [],
   initialWebhookDeliveries = [],
+  initialArtifacts = DEFAULT_PROTOTYPE_ARTIFACTS,
   initialSelectedMissionId,
 }: MissionControlWorkbenchProps) {
   const router = useRouter();
@@ -230,11 +245,19 @@ export function MissionControlWorkbench({
   const webhookDeliveries = isLiveSupabase
     ? initialWebhookDeliveries
     : store.webhookDeliveries;
+  const allArtifacts = isLiveSupabase ? initialArtifacts : store.artifacts;
+  const missionArtifacts = useMemo(
+    () => allArtifacts.filter((artifact) => artifact.missionId === mission.id),
+    [allArtifacts, mission.id]
+  );
 
   const [filters, setFilters] = useState<PayloadFilterCriteria>(DEFAULT_FILTERS);
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingPayloadId, setEditingPayloadId] = useState<string | null>(null);
   const [isCreateGateOpen, setIsCreateGateOpen] = useState(false);
+  const [overridingGateId, setOverridingGateId] = useState<string | null>(null);
+  const [overrideReasonInput, setOverrideReasonInput] = useState("");
+  const [overrideError, setOverrideError] = useState<string | null>(null);
 
   const handleRealtimeSync = useCallback(() => {
     router.refresh();
@@ -261,6 +284,11 @@ export function MissionControlWorkbench({
   const diagnostics = useMemo(
     () => diagnoseMissionRisks(mission, crew),
     [mission, crew]
+  );
+
+  const milestones = useMemo(
+    () => evaluateMissionMilestones(mission, crew, missionArtifacts),
+    [mission, crew, missionArtifacts]
   );
 
   const mc = dict.missionControl;
@@ -694,6 +722,103 @@ export function MissionControlWorkbench({
       return;
     }
     store.removeWebhook(webhook.id);
+  }
+
+  async function handleOverrideGateSubmit(
+    event: React.FormEvent,
+    gateId: string
+  ) {
+    event.preventDefault();
+    const targetGate = mission.launchGates.find((g) => g.id === gateId);
+    if (!targetGate) return;
+
+    const parsed = OverrideLaunchGateInputSchema.safeParse({
+      reason: overrideReasonInput,
+    });
+    if (!parsed.success) {
+      setOverrideError(mc.gateOverride.errors.overrideReasonLength);
+      return;
+    }
+
+    const gateTitle = resolveSampleCopy(dict, targetGate.titleKey);
+    const categoryLabel = mc.gatesPanel.categories[targetGate.category];
+
+    if (isLiveSupabase) {
+      const res = await overrideLaunchGateAction({
+        lang,
+        spaceportId: activeSpaceportId,
+        missionId: mission.id,
+        missionCode: mission.missionCode,
+        gateId,
+        previousStatus: targetGate.status,
+        categoryLabel,
+        detail: gateTitle,
+        input: parsed.data,
+      });
+      if (!res.ok) {
+        setOverrideError(mc.gateOverride.errors.overrideReasonLength);
+        return;
+      }
+      setOverrideError(null);
+      setOverrideReasonInput("");
+      setOverridingGateId(null);
+      router.refresh();
+      return;
+    }
+
+    const nowIso = new Date().toISOString();
+    store.updateMission(
+      mission.id,
+      (prev) => overrideLaunchGateStatus(prev, gateId, parsed.data.reason, nowIso),
+      {
+        action: "gate_overridden",
+        entityCode: categoryLabel,
+        detail: `${gateTitle} — ${parsed.data.reason}`,
+      }
+    );
+    store.recordGateNotifications({
+      missionId: mission.id,
+      gateId,
+      gateTitle,
+      previousStatus: targetGate.status,
+      nextStatus: "go",
+    });
+    setOverrideError(null);
+    setOverrideReasonInput("");
+    setOverridingGateId(null);
+  }
+
+  async function handleCreateArtifact(input: CreateMissionArtifactInput) {
+    if (isLiveSupabase) {
+      const res = await createMissionArtifactAction({
+        lang,
+        spaceportId: activeSpaceportId,
+        missionId: mission.id,
+        missionCode: mission.missionCode,
+        input,
+      });
+      if (res.ok) router.refresh();
+      return res;
+    }
+    store.addArtifact(mission.id, mission.missionCode, input);
+    return { ok: true };
+  }
+
+  function handleDeleteArtifact(artifact: MissionArtifact) {
+    if (isLiveSupabase) {
+      startTransition(async () => {
+        await deleteMissionArtifactAction({
+          lang,
+          spaceportId: activeSpaceportId,
+          missionCode: mission.missionCode,
+          artifactId: artifact.id,
+          title: artifact.title,
+        });
+        router.refresh();
+      });
+      return;
+    }
+    store.removeArtifact(artifact.id, mission.missionCode, artifact.title);
   }
 
   const orderedStageIds = projection.stages.map((entry) => entry.stage.id);
@@ -1434,34 +1559,142 @@ export function MissionControlWorkbench({
             const gateTitle = resolveSampleCopy(dict, gate.titleKey);
             const categoryLabel =
               mc.gatesPanel.categories[gate.category as GateCategory];
+            const canOverride =
+              gate.status !== "go" &&
+              mission.methodologyProfile.allowGateOverrideWithReason;
+            const isOverriding = overridingGateId === gate.id;
+
             return (
-              <button
+              <div
                 key={gate.id}
-                type="button"
-                disabled={isPending}
-                onClick={() => handleToggleGate(gate.id)}
-                className="flex min-h-20 flex-col items-start justify-between gap-3 rounded-xl border border-border-subtle bg-surface-canvas p-4 text-left transition-colors duration-150 hover:border-accent-orbital"
+                className="flex flex-col justify-between gap-2.5 rounded-xl border border-border-subtle bg-surface-canvas p-4"
               >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <span className="rounded bg-surface-elevated px-2 py-0.5 font-mono text-[11px] font-semibold text-text-secondary">
-                    {categoryLabel} ·{" "}
-                    {gate.isMandatory
-                      ? mc.gatesPanel.mandatory
-                      : mc.gatesPanel.advisory}
+                <button
+                  type="button"
+                  disabled={isPending}
+                  onClick={() => handleToggleGate(gate.id)}
+                  className="flex w-full flex-col items-start justify-between gap-3 text-left transition-colors duration-150 hover:text-accent-orbital"
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <span className="rounded bg-surface-elevated px-2 py-0.5 font-mono text-[11px] font-semibold text-text-secondary">
+                      {categoryLabel} ·{" "}
+                      {gate.isMandatory
+                        ? mc.gatesPanel.mandatory
+                        : mc.gatesPanel.advisory}
+                    </span>
+                    <TelemetryBadge
+                      status={gate.status}
+                      label={mc.statuses[gate.status]}
+                    />
+                  </div>
+                  <span
+                    id={`gate-title-${gate.id}`}
+                    className="text-sm font-medium text-text-primary"
+                  >
+                    {gateTitle}
                   </span>
-                  <TelemetryBadge
-                    status={gate.status}
-                    label={mc.statuses[gate.status]}
-                  />
-                </div>
-                <span className="text-sm font-medium text-text-primary">
-                  {gateTitle}
-                </span>
-              </button>
+                </button>
+
+                {gate.overrideReason && (
+                  <p className="rounded-lg border border-telemetry-caution/40 bg-telemetry-caution/10 px-2.5 py-1.5 text-[11px] text-text-primary">
+                    <strong className="font-mono text-telemetry-caution">
+                      {mc.gateOverride.badge}:
+                    </strong>{" "}
+                    {gate.overrideReason}
+                  </p>
+                )}
+
+                {canOverride && !isOverriding && (
+                  <div className="flex justify-end border-t border-border-subtle/70 pt-2">
+                    <button
+                      type="button"
+                      disabled={isPending}
+                      onClick={() => {
+                        setOverridingGateId(gate.id);
+                        setOverrideReasonInput("");
+                        setOverrideError(null);
+                      }}
+                      aria-describedby={`gate-title-${gate.id}`}
+                      className="font-mono text-[11px] font-medium text-accent-orbital hover:underline disabled:opacity-50"
+                    >
+                      {mc.gateOverride.button}
+                    </button>
+                  </div>
+                )}
+
+                {isOverriding && (
+                  <form
+                    onSubmit={(e) => void handleOverrideGateSubmit(e, gate.id)}
+                    className="flex flex-col gap-2 border-t border-border-subtle pt-2"
+                  >
+                    <p className="text-xs font-semibold text-text-primary">
+                      {mc.gateOverride.heading}
+                    </p>
+                    {overrideError && (
+                      <p
+                        role="alert"
+                        className="rounded border border-telemetry-scrub/50 bg-telemetry-scrub/10 px-2 py-1 text-[11px] text-telemetry-scrub"
+                      >
+                        {overrideError}
+                      </p>
+                    )}
+                    <label
+                      htmlFor={`override-reason-${gate.id}`}
+                      className="text-[11px] font-medium text-text-secondary"
+                    >
+                      {mc.gateOverride.reasonLabel}
+                    </label>
+                    <input
+                      id={`override-reason-${gate.id}`}
+                      type="text"
+                      value={overrideReasonInput}
+                      onChange={(e) => setOverrideReasonInput(e.target.value)}
+                      placeholder={mc.gateOverride.reasonPlaceholder}
+                      className="min-h-8 rounded border border-border-subtle bg-surface-panel px-2 text-xs text-text-primary placeholder:text-text-secondary/60"
+                    />
+                    <div className="flex items-center gap-2">
+                      <CommandButton
+                        type="submit"
+                        variant="primary"
+                        disabled={isPending}
+                        className="min-h-7 px-2.5 text-xs"
+                      >
+                        {mc.gateOverride.submit}
+                      </CommandButton>
+                      <CommandButton
+                        type="button"
+                        variant="ghost"
+                        disabled={isPending}
+                        onClick={() => {
+                          setOverridingGateId(null);
+                          setOverrideError(null);
+                        }}
+                        className="min-h-7 px-2.5 text-xs"
+                      >
+                        {mc.gateOverride.cancel}
+                      </CommandButton>
+                    </div>
+                  </form>
+                )}
+              </div>
             );
           })}
         </div>
       </section>
+
+      {/* Verified Engineering Milestones */}
+      <MissionMilestonesStrip milestones={milestones} dict={dict} />
+
+      {/* Mission Artifacts & Evidence Vault */}
+      <MissionArtifactsPanel
+        artifacts={missionArtifacts}
+        gates={mission.launchGates}
+        resolveGateTitle={(gate) => resolveSampleCopy(dict, gate.titleKey)}
+        dict={dict}
+        isPending={isPending}
+        onCreateArtifact={handleCreateArtifact}
+        onDeleteArtifact={handleDeleteArtifact}
+      />
 
       {/* Mission-Scoped Crew Capacity Deck */}
       <CrewCapacityDeck
